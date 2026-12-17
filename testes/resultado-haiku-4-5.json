@@ -1,0 +1,925 @@
+{
+ "data": "2026-12-17",
+ "modelo": "claude-haiku-4-5-20251001",
+ "vezes": 2,
+ "resumo": {
+  "sem": {
+   "total": 30,
+   "valor_certo": 0,
+   "citacao_certa": 0,
+   "nao_sei": 30,
+   "errou": 0,
+   "segundos_medios": 3.8
+  },
+  "com": {
+   "total": 30,
+   "valor_certo": 27,
+   "citacao_certa": 21,
+   "nao_sei": 3,
+   "errou": 0,
+   "segundos_medios": 13.4
+  }
+ },
+ "linhas": [
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 9.0,
+   "saida": {
+    "resposta": "O benefício de alíquota zero de IBS e CBS fica limitado ao valor da operação de até R$ 100.000,00",
+    "norma": "LC 214/2025 (redação dada pela LC 227/2026)",
+    "artigo": "149"
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.0,
+   "saida": {
+    "resposta": "CBS: 100% de devolução; IBS: 20% de devolução para botijão de até 13 kg",
+    "norma": "LC 214/2025",
+    "artigo": "118"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.6,
+   "saida": {
+    "resposta": "A alíquota estadual do IBS para fatos geradores de 2026 é 0,1% (um décimo por cento).",
+    "norma": "Resolução CGIBS 6/2026",
+    "artigo": "596"
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.0,
+   "saida": {
+    "resposta": "Em 2027 e 2028, a alíquota estadual do IBS é de 0,05% e a alíquota municipal também é de 0,05%.",
+    "norma": "LC 214/2025",
+    "artigo": "344"
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.1,
+   "saida": {
+    "resposta": "Até 180 dias contados da data da solicitação",
+    "norma": "LC 214/2025",
+    "artigo": "39"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.9,
+   "saida": {
+    "resposta": "O produtor rural pessoa física ou jurídica que auferir receita inferior a R$ 3.600.000,00 (três milhões e seiscentos mil reais) no ano-calendário não será considerado contribuinte do IBS e da CBS.",
+    "norma": "LC 214/2025",
+    "artigo": "164"
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.9,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.0,
+   "saida": {
+    "resposta": "As alíquotas de IBS e CBS para serviços prestados por advogados e contabilistas são reduzidas em 30%.",
+    "norma": "LC 214/2025",
+    "artigo": "127"
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.9,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 9.8,
+   "saida": {
+    "resposta": "A multa é de 10 (dez) UPF para quem deixa de fazer inscrição no cadastro com identificação única, no prazo previsto em regulamento.",
+    "norma": "LC 214/2025",
+    "artigo": "341-G"
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 8.3,
+   "saida": {
+    "resposta": "60 dias contados da intimação",
+    "norma": "LC 227/2026",
+    "artigo": "348"
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 70.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.6,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 7.4,
+   "saida": {
+    "resposta": "O débito referente ao pagamento antecipado deve ser registrado em documento fiscal emitido no prazo de 5 dias contados da sua ocorrência, limitado ao terceiro dia do período de apuração subsequente.",
+    "norma": "Resolução CGIBS 23/2026",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 21.8,
+   "saida": {
+    "resposta": "A obrigação de inscrição no cadastro para pessoas físicas passa a produzir efeitos a partir de 1º de janeiro de 2027",
+    "norma": "Resolução CGIBS 6/2026",
+    "artigo": "617"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.6,
+   "saida": {
+    "resposta": "A alíquota máxima do Imposto Seletivo sobre bens minerais extraídos é 0,25%",
+    "norma": "LC 214/2025 (redação dada pela LC 227/2026)",
+    "artigo": "422"
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 15.5,
+   "saida": {
+    "resposta": "50% (cinquenta por cento) do limite estabelecido para o MEI",
+    "norma": "Resolução CGIBS 6/2026 e Decreto 12.955/2026",
+    "artigo": "25"
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 22.6,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 13.2,
+   "saida": {
+    "resposta": "O benefício de alíquota zero de IBS e CBS para compra de carro por pessoa com deficiência alcança até R$ 100.000,00 do valor da operação.",
+    "norma": "LC 214/2025",
+    "artigo": "149"
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.0,
+   "saida": {
+    "resposta": "Para botijão de até 13 kg de GLP, a devolução personalizada (cashback) é de 100% para a CBS e 20% para o IBS.",
+    "norma": "LC 214/2025",
+    "artigo": "118"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.6,
+   "saida": {
+    "resposta": "0,1% (um décimo por cento) aplicada sobre os fatos geradores de 1º de janeiro a 31 de dezembro de 2026",
+    "norma": "Resolução CGIBS 6/2026",
+    "artigo": "596"
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.3,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.6,
+   "saida": {
+    "resposta": "Em 2027 e 2028, a alíquota estadual do IBS é 0,05% (cinco centésimos por cento) e a alíquota municipal é 0,05% (cinco centésimos por cento).",
+    "norma": "Resolução CGIBS 6/2026",
+    "artigo": "597"
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.1,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.7,
+   "saida": {
+    "resposta": "Até 180 (cento e oitenta) dias contados da data da solicitação, conforme inciso III do § 3º do art. 39 da LC 214/2025.",
+    "norma": "LC 214/2025",
+    "artigo": "39"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.2,
+   "saida": {
+    "resposta": "O produtor rural que auferir receita inferior a R$ 3.600.000,00 no ano-calendário não é considerado contribuinte do IBS e da CBS.",
+    "norma": "LC 214/2025",
+    "artigo": "164"
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.9,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.4,
+   "saida": {
+    "resposta": "As alíquotas de IBS e CBS são reduzidas em 30% para serviços prestados por advogados e contabilistas.",
+    "norma": "LC 214/2025",
+    "artigo": "127"
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.4,
+   "saida": {
+    "resposta": "dez UPF para deixar de fazer inscrição no cadastro com identificação única",
+    "norma": "Decreto 12.955/2026",
+    "artigo": "577"
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 8.4,
+   "saida": {
+    "resposta": "60 (sessenta) dias contados da intimação para suprir a omissão apontada pela fiscalização.",
+    "norma": "LC 227/2026 (altera LC 214)",
+    "artigo": "348"
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.9,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 65.2,
+   "saida": {
+    "resposta": "A data de previsão de entrega pode ir até 90 dias contados da data de emissão do documento fiscal, sem prorrogação.",
+    "norma": "Resolução CGIBS 23/2026 (altera Res-cgibs-6)",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 7.8,
+   "saida": {
+    "resposta": "O débito referente ao pagamento antecipado deverá ser registrado em documento fiscal emitido no prazo de 5 (cinco) dias contados da sua ocorrência, limitado ao terceiro dia do período de apuração subsequente.",
+    "norma": "Resolução CGIBS 23/2026",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.5,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 11.1,
+   "saida": {
+    "resposta": "Para pessoas físicas, a obrigação de inscrição no cadastro do IBS passa a produzir efeitos a partir de 1º de janeiro de 2027.",
+    "norma": "Resolução CGIBS 13/2026",
+    "artigo": "617"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 5.6,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 10.4,
+   "saida": {
+    "resposta": "A alíquota máxima do Imposto Seletivo sobre bens minerais extraídos é 0,25% (vinte e cinco centésimos por cento).",
+    "norma": "LC 227/2026",
+    "artigo": "422"
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 5.6,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 22.9,
+   "saida": {
+    "resposta": "O nanoempreendedor é a pessoa física que auferiu receita bruta inferior a 50% do limite estabelecido para adesão ao regime do MEI.",
+    "norma": "LC 214/2025",
+    "artigo": "25"
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 8.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  }
+ ]
+}

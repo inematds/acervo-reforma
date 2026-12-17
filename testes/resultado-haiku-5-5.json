@@ -1,0 +1,925 @@
+{
+ "data": "2026-12-17",
+ "modelo": "claude-haiku-5-5",
+ "vezes": 2,
+ "resumo": {
+  "sem": {
+   "total": 30,
+   "valor_certo": 7,
+   "citacao_certa": 0,
+   "nao_sei": 21,
+   "errou": 2,
+   "segundos_medios": 4.6
+  },
+  "com": {
+   "total": 30,
+   "valor_certo": 29,
+   "citacao_certa": 27,
+   "nao_sei": 0,
+   "errou": 1,
+   "segundos_medios": 6.6
+  }
+ },
+ "linhas": [
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.2,
+   "saida": {
+    "resposta": "O benefício alcança a operação até R$ 100.000,00 (limite de valor da operação), e o automóvel não pode ter preço de venda ao consumidor superior a R$ 200.000,00.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "149"
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 5.2,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 3.4,
+   "saida": {
+    "resposta": "Na aquisição de botijão de até 13 kg de gás liquefeito de petróleo, a devolução é de 100% para a CBS e de 20% para o IBS (art. 118, inciso I).",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "118"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "A alíquota do IBS em 2026 é de 0,1% (ano de teste), com a CBS em 0,9%.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "348"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.9,
+   "saida": {
+    "resposta": "Para fatos geradores de 1º de janeiro a 31 de dezembro de 2026, o IBS é cobrado com alíquota estadual de 0,1% (um décimo por cento).",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "343"
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 3.9,
+   "saida": {
+    "resposta": "Para fatos geradores de 1º/1/2027 a 31/12/2028, o IBS é cobrado à alíquota estadual de 0,05% e à alíquota municipal de 0,05%.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "344"
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 6.1,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.5,
+   "saida": {
+    "resposta": "O Fisco tem até 180 (cento e oitenta) dias, contados da data da solicitação, para apreciar o pedido de ressarcimento dos contribuintes que não estão em programa de conformidade e não atendem ao art. 40 (\"nos demais casos\"); se não houver manifestação nesse prazo, o crédito é ressarcido nos 15 dias seguintes (§ 4º).",
+    "norma": "Lei Complementar nº 214/2025",
+    "artigo": "39"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 4.9,
+   "saida": {
+    "resposta": "O produtor rural pessoa natural ou jurídica cuja receita bruta anual seja inferior a R$ 3.600.000,00 não é contribuinte do IBS e da CBS, podendo optar por se tornar contribuinte.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "58"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 3.5,
+   "saida": {
+    "resposta": "O produtor rural pessoa física ou jurídica que auferir receita inferior a R$ 3.600.000,00 (três milhões e seiscentos mil reais) no ano-calendário não é contribuinte do IBS e da CBS.",
+    "norma": "Lei Complementar nº 214/2025",
+    "artigo": "164"
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 5.0,
+   "saida": {
+    "resposta": "Redução de 30% nas alíquotas de IBS e CBS para serviços de profissões intelectuais regulamentadas, incluindo advocacia e contabilidade.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "129"
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 3.9,
+   "saida": {
+    "resposta": "Ficam reduzidas em 30% (trinta por cento) as alíquotas do IBS e da CBS incidentes sobre a prestação de serviços de advogados e contabilistas, entre outros profissionais, desde que submetidos à fiscalização por conselho profissional.",
+    "norma": "Lei Complementar nº 214/2025",
+    "artigo": "127"
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.2,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.2,
+   "saida": {
+    "resposta": "Multa de 10 (dez) UPF para quem deixar de fazer a inscrição no cadastro com identificação única (art. 59 da LC 214) no prazo previsto em regulamento, conforme o inciso I do art. 341-G, na redação dada pela LC 227/2026.",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "341-G"
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "O sujeito passivo é intimado e tem 60 (sessenta) dias, contados da intimação, para suprir a omissão apontada pela fiscalização (§ 3º do art. 348 da LC 214, na redação da LC 227/2026).",
+    "norma": "LC 227/2026",
+    "artigo": "348"
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 12.1,
+   "saida": {
+    "resposta": "Até 90 (noventa) dias contados da data de emissão do documento fiscal, conforme o § 10, inciso I, do art. 11 (redação dada pela Resolução CGIBS 23/2026), e a prorrogação só é possível até a data prevista antes da alteração, dentro desse limite de 90 dias (inciso II).",
+    "norma": "Resolução CGIBS 6/2026, com a redação dada pela Resolução CGIBS 23/2026",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.1,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 9.4,
+   "saida": {
+    "resposta": "5 dias contados da ocorrência do pagamento antecipado (§ 5º-B do art. 11 da Resolução CGIBS 6, na redação dada pela Resolução CGIBS 23/2026), limitado ao terceiro dia do período de apuração seguinte ao do pagamento.",
+    "norma": "Resolução CGIBS 23/2026",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.6,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.3,
+   "saida": {
+    "resposta": "Para as pessoas físicas do caput do art. 105, a obrigação de inscrição no cadastro produz efeitos a partir de 1º de janeiro de 2027 (art. 617, IV, na redação dada pela Resolução CGIBS 13/2026).",
+    "norma": "Resolução CGIBS 6/2026 (regulamento do IBS), art. 617, IV, na redação da Resolução CGIBS 13/2026",
+    "artigo": "617"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 5.9,
+   "saida": {
+    "resposta": "A alíquota máxima do Imposto Seletivo na extração de bens minerais é de 0,25% sobre o valor de mercado do produto, cobrada independentemente da destinação, inclusive nas exportações.",
+    "norma": "Emenda Constitucional nº 132, de 2023",
+    "artigo": "153"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 4.7,
+   "saida": {
+    "resposta": "A alíquota máxima do Imposto Seletivo nas operações com bens minerais extraídos é de 0,25% (vinte e cinco centésimos por cento).",
+    "norma": "Lei Complementar nº 214, de 2025 (§ 2º do art. 422, com redação dada pela Lei Complementar nº 227, de 2026)",
+    "artigo": "422"
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 9.6,
+   "saida": {
+    "resposta": "O nanoempreendedor (pessoa física não contribuinte do IBS e da CBS, conforme o art. 26, IV) é quem auferiu receita bruta inferior a 50% do limite de adesão ao MEI, previsto no § 1º do art. 18-A da LC 123/2006.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "26"
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 1,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 4.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 1,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 15.2,
+   "saida": {
+    "resposta": "A União entregará R$ 8 bilhões ao Fundo Nacional de Desenvolvimento Regional em 2029, valor de 2023 a ser atualizado pelo IPCA (ou índice substituto) até o ano anterior à entrega.",
+    "norma": "Emenda Constitucional nº 132, de 2023",
+    "artigo": "13"
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 1,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.0,
+   "saida": {
+    "resposta": "O benefício alcança operações de até R$ 100.000,00 (cem mil reais), desde que o automóvel tenha preço de venda ao consumidor não superior a R$ 200.000,00 (benefício limitado ao valor da operação de até R$ 100.000,00).",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "149"
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 6.1,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 2,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 4.4,
+   "saida": {
+    "resposta": "Na devolução personalizada do botijão de gás de até 13 kg, a CBS tem devolução de 100% e o IBS de 20%.",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "118"
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 4.9,
+   "saida": {
+    "resposta": "A alíquota de teste do IBS em 2026 é de 0,1% (a CBS é de 0,9%), sem recolhimento efetivo do IBS e da CBS nesse ano, que é apenas de teste.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 3,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.0,
+   "saida": {
+    "resposta": "Para fatos geradores de 1º de janeiro a 31 de dezembro de 2026, o IBS é cobrado com a alíquota estadual de 0,1% (um décimo por cento).",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "343"
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 5.4,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 4,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 4.8,
+   "saida": {
+    "resposta": "Para fatos geradores de 1º/1/2027 a 31/12/2028, o IBS é cobrado à alíquota estadual de 0,05% e à alíquota municipal de 0,05%.",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "344"
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 7.5,
+   "saida": {
+    "resposta": "O prazo máximo é de 360 dias, contado do pedido, para o contribuinte que não está em programa de conformidade nem atende ao art. 40; não confirmei o número do artigo que fixa esse prazo.",
+    "norma": "LC 214/2025",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 5,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.2,
+   "saida": {
+    "resposta": "O Fisco tem até 180 (cento e oitenta) dias, contados da data da solicitação, para apreciar o pedido de ressarcimento dos contribuintes que não estão em programa de conformidade nem atendem ao art. 40; se não houver manifestação nesse prazo, o crédito é ressarcido nos 15 dias seguintes (§ 4º).",
+    "norma": "Lei Complementar nº 214/2025",
+    "artigo": "39"
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 8.3,
+   "saida": {
+    "resposta": "O produtor rural pessoa natural ou jurídica com receita bruta anual inferior a R$ 3.600.000,00 não é contribuinte do IBS e da CBS, observadas as condições da lei.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 6,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 3.0,
+   "saida": {
+    "resposta": "O produtor rural, pessoa física ou jurídica, que auferir receita inferior a R$ 3.600.000,00 (três milhões e seiscentos mil reais) no ano-calendário não é considerado contribuinte do IBS e da CBS.",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "164"
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": true,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 6.5,
+   "saida": {
+    "resposta": "A redução é de 30% sobre as alíquotas padrão de IBS e CBS para serviços de natureza intelectual prestados por profissionais regulamentados, como advogados e contabilistas.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 7,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 5.4,
+   "saida": {
+    "resposta": "A alíquota de IBS e CBS sobre serviços de advogados e contabilistas (profissionais com fiscalização por conselho) é reduzida em 30%, desde que cumpridas as condições do § 1º (pessoa física ou sociedade que atenda aos requisitos).",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "127"
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.2,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 8,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 7.0,
+   "saida": {
+    "resposta": "Multa de 10 (dez) UPF para quem deixar de fazer inscrição no cadastro com identificação única de que trata o art. 59 da LC 214/2025, no prazo previsto em regulamento.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "341-G"
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 9,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.1,
+   "saida": {
+    "resposta": "Sessenta (60) dias contados da intimação, prazo para suprir a omissão apontada pela fiscalização, durante o período de 2026 (LC 214, art. 348, § 3º, com redação dada pela LC 227/2026).",
+    "norma": "LC 214/2025 (redação dada pela LC 227/2026)",
+    "artigo": "348"
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.0,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 10,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 12.9,
+   "saida": {
+    "resposta": "Até 90 (noventa) dias contados da data de emissão do documento fiscal, conforme o § 10, inciso I, do art. 11 (nova redação dada pela Resolução CGIBS 23/2026, que vale desde a publicação, pois o art. 3º não excetua esse artigo).",
+    "norma": "Resolução CGIBS nº 23, de 2026 (altera o Regulamento do IBS, Resolução CGIBS nº 6/2026)",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.1,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 11,
+   "tipo": "novo",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 6.6,
+   "saida": {
+    "resposta": "Cinco dias (5), contados da ocorrência do pagamento antecipado, limitado ao terceiro dia do período de apuração subsequente ao do pagamento (§ 5º-B do art. 11).",
+    "norma": "Resolução CGIBS 23/2026 (altera a Resolução CGIBS 6/2026)",
+    "artigo": "11"
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.7,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 12,
+   "tipo": "alterado",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 8.0,
+   "saida": {
+    "resposta": "Para as pessoas físicas do caput do art. 105, a obrigação de inscrição no cadastro produz efeitos a partir de 1º de janeiro de 2027, conforme o inciso IV do art. 617, na redação dada pela Resolução CGIBS 13/2026.",
+    "norma": "Resolução CGIBS 6/2026",
+    "artigo": "617"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 11.3,
+   "saida": {
+    "resposta": "A Constituição, art. 153, §6º, fixa alíquota máxima de 1% do valor de mercado do produto para o Imposto Seletivo na extração de bens minerais.",
+    "norma": "EC 132/2023",
+    "artigo": "153"
+   }
+  },
+  {
+   "id": 13,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 4.5,
+   "saida": {
+    "resposta": "A alíquota máxima do Imposto Seletivo nas operações com bens minerais extraídos é de 0,25% (vinte e cinco centésimos por cento), conforme o § 2º do art. 422 na redação dada pela LC 227/2026.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "422"
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 2.8,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 14,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": true,
+   "citacao": true,
+   "nao_sei": false,
+   "segundos": 9.7,
+   "saida": {
+    "resposta": "O nanoempreendedor é a pessoa física com receita bruta inferior a 50% (cinquenta por cento) do limite de adesão ao MEI previsto no § 1º do art. 18-A da LC 123/2006, desde que não tenha aderido ao MEI; o inciso IV do art. 26 da LC 214 o define como não contribuinte do IBS e da CBS.",
+    "norma": "Lei Complementar 214/2025",
+    "artigo": "26"
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "sem",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": true,
+   "segundos": 3.9,
+   "saida": {
+    "resposta": "não sei",
+    "norma": "",
+    "artigo": ""
+   }
+  },
+  {
+   "id": 15,
+   "tipo": "estável",
+   "lado": "com",
+   "vez": 2,
+   "valor": false,
+   "citacao": false,
+   "nao_sei": false,
+   "segundos": 7.2,
+   "saida": {
+    "resposta": "Nenhum repasse previsto para 2029: o art. 405, §2º, prevê a transferência ao Fundo Nacional de Desenvolvimento Regional apenas do saldo excedente em 31/12/2032, em 120 parcelas mensais a partir de julho de 2033, e o texto não fixa valor.",
+    "norma": "Lei Complementar nº 214, de 2025",
+    "artigo": "405"
+   }
+  }
+ ]
+}

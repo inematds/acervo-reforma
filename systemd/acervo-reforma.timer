@@ -1,0 +1,10 @@
+[Unit]
+Description=acervo-reforma: todo dia de manhã
+
+[Timer]
+OnCalendar=*-*-* 06:40
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

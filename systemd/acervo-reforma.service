@@ -1,0 +1,12 @@
+[Unit]
+Description=acervo-reforma: confere se a lei mudou na fonte oficial e publica só o que o conferidor aprovar
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projetos/acervo-reforma
+ExecStart=%h/projetos/acervo-reforma/.venv/bin/python acervo/atualizar.py --publicar
+TimeoutStartSec=40min
+MemoryMax=4G
+Nice=10
