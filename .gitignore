@@ -1,0 +1,7 @@
+CONTINUAR.md
+CONTINUAR.resultado
+continua-sessao.log
+.venv/
+__pycache__/
+fontes/
+resultados/

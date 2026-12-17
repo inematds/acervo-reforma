@@ -1,0 +1,30 @@
+{
+  "normas": [
+    {"id": "ec-132", "nome": "Emenda Constitucional nº 132, de 20 de dezembro de 2023", "curto": "EC 132/2023",
+     "assunto": "Muda a Constituição e cria o IBS, a CBS e o Imposto Seletivo", "tipo": "html", "forma": "página do Planalto (texto da emenda)",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm", "inicio": "EMENDA CONSTITUCIONAL Nº 132"},
+    {"id": "lc-214", "nome": "Lei Complementar nº 214, de 16 de janeiro de 2025", "curto": "LC 214/2025",
+     "assunto": "Institui o IBS, a CBS e o Imposto Seletivo", "tipo": "html", "forma": "compilado pelo Planalto, com a redação anterior tachada",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "inicio": "LEI COMPLEMENTAR Nº 214"},
+    {"id": "lc-227", "nome": "Lei Complementar nº 227, de 13 de janeiro de 2026", "curto": "LC 227/2026",
+     "assunto": "Institui o Comitê Gestor do IBS, trata do processo administrativo e do ITCMD e altera a LC 214", "tipo": "html", "forma": "página do Planalto",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm", "inicio": "LEI COMPLEMENTAR Nº 227"},
+    {"id": "decreto-12955", "nome": "Decreto nº 12.955, de 29 de abril de 2026", "curto": "Decreto 12.955/2026 (regulamento da CBS)",
+     "assunto": "Regulamenta a CBS", "tipo": "html", "forma": "compilado pelo Planalto, com a redação anterior tachada",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm", "inicio": "DECRETO Nº 12.955"},
+    {"id": "res-cgibs-6", "nome": "Resolução CGIBS nº 6, de 30 de abril de 2026", "curto": "Resolução CGIBS 6/2026 (regulamento do IBS)",
+     "assunto": "Regulamenta o IBS", "tipo": "pdf", "forma": "ORIGINAL, sem compilação oficial; os artigos alterados depois estão avisados",
+     "url": "https://www.cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf", "inicio": "RESOLUÇÃO CGIBS Nº 6", "pagina_inicial": 6,
+     "alterada_por": ["res-cgibs-13", "res-cgibs-23"]},
+    {"id": "res-cgibs-13", "nome": "Resolução CGIBS nº 13, de 22 de julho de 2026", "curto": "Resolução CGIBS 13/2026",
+     "assunto": "Altera o art. 617 do regulamento do IBS", "tipo": "pdf", "forma": "original",
+     "url": "https://www.cgibs.gov.br/upload/arquivos/202607/22121010-resolucao-cgibs-n-13-de-22-de-julho-de-2026.pdf", "inicio": "RESOLUÇÃO CGIBS Nº 13"},
+    {"id": "res-cgibs-23", "nome": "Resolução CGIBS nº 23, de 2 de dezembro de 2026", "curto": "Resolução CGIBS 23/2026",
+     "assunto": "Altera dezenas de artigos do regulamento do IBS", "tipo": "pdf", "forma": "original",
+     "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02165956-resolucao-cgibs-n-23-2026.pdf", "inicio": "RESOLUÇÃO CGIBS Nº 23"}
+  ],
+  "ignorar": ["30094136-sei-mgi-60959979-portaria-conjunta.pdf"],
+  "vigiar": [
+    {"nome": "Regulamentos do CGIBS", "url": "https://www.cgibs.gov.br/regulamentos", "padrao": "/upload/arquivos/[^\"]+\\.pdf"}
+  ]
+}

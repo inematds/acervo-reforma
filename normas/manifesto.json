@@ -1,0 +1,58 @@
+{
+  "ec-132": {
+    "nome": "Emenda Constitucional nº 132, de 20 de dezembro de 2023",
+    "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    "sha256": "53d15ce32b3f441bfe796c4dfdb20dab4fa8ad63cab140f323eb6da029f9d482",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 23,
+    "arquivos": 1
+  },
+  "lc-214": {
+    "nome": "Lei Complementar nº 214, de 16 de janeiro de 2025",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+    "sha256": "cb44e49209c27ede356ad7250a9ce7f344656442cad199f64e35d7122f789a02",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 544,
+    "arquivos": 43
+  },
+  "lc-227": {
+    "nome": "Lei Complementar nº 227, de 13 de janeiro de 2026",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "sha256": "f592e46edebdf7e6a14f1ce23fb96c2f0065d30062f061390c7633039cda51cc",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 182,
+    "arquivos": 9
+  },
+  "decreto-12955": {
+    "nome": "Decreto nº 12.955, de 29 de abril de 2026",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm",
+    "sha256": "06cd3db75a38c1cca830daaf7011e64a248864c35990dd602443fb1b9c102906",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 620,
+    "arquivos": 33
+  },
+  "res-cgibs-6": {
+    "nome": "Resolução CGIBS nº 6, de 30 de abril de 2026",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf",
+    "sha256": "9ed7032ef9c25bbee51bdb5e90f60e1ad01a2bf56cb41a28221c3db7f61d419a",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 617,
+    "arquivos": 32
+  },
+  "res-cgibs-13": {
+    "nome": "Resolução CGIBS nº 13, de 22 de julho de 2026",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202607/22121010-resolucao-cgibs-n-13-de-22-de-julho-de-2026.pdf",
+    "sha256": "527f5b01b2c8effd984c0334ab1c3068d3926f4f77f90d023211758ee67f7222",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 2,
+    "arquivos": 1
+  },
+  "res-cgibs-23": {
+    "nome": "Resolução CGIBS nº 23, de 2 de dezembro de 2026",
+    "url": "https://www.cgibs.gov.br/upload/arquivos/202612/02165956-resolucao-cgibs-n-23-2026.pdf",
+    "sha256": "abf4727cd372eb3bc665b61ea7edb39256320ae6917323433e0e18fd72803894",
+    "coletado_em": "2026-12-17",
+    "ultimo_artigo": 3,
+    "arquivos": 1
+  }
+}
