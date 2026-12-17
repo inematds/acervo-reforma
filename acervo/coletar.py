@@ -484,6 +484,16 @@ def main():
                            "ultimo_artigo": ultimo, "arquivos": len(partes)}
         print(f"{n['id']:14} {len(partes):3} arquivos  até o art. {ultimo}")
     antigo = {n["id"]: antigo[n["id"]] for n in todas if n["id"] in antigo}
+    if len(antigo) == len(todas):
+        linhas = ["# As normas do acervo", "", f"**Aviso:** {AVISO}", "", "| Norma | O que é | Arquivos | Artigos | Coletado em | Fonte |", "|---|---|---|---|---|---|"]
+        for n in todas:
+            x = antigo[n["id"]]
+            linhas.append(f"| [{n['curto']}]({n['id']}/INDICE.md) | {n['assunto']} | {x['arquivos']} | 1 a {x['ultimo_artigo']} | {x['coletado_em']} | [original]({n['url']}) |")
+        linhas += ["", "Como ler:", "", f"- `{TACHADO}` é texto riscado na fonte: foi trocado ou revogado.",
+                   "- ⚠️ no regulamento do IBS (Resolução 6) avisa que o artigo foi alterado; o link leva à redação nova.",
+                   "- Linha que começa com `>` é trecho de outra lei que esta norma altera.",
+                   "- Para usar num chat de IA sem instalar nada: abra o arquivo do assunto, baixe (botão de download do GitHub) e anexe na conversa."]
+        (a.saida / "README.md").write_text("\n".join(linhas) + "\n", "utf-8")
     manif.write_text(json.dumps(antigo, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 

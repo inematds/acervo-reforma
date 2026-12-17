@@ -1,6 +1,8 @@
 CONTINUAR.md
 CONTINUAR.resultado
 continua-sessao.log
+ia-execucoes.jsonl
+*.codex.log
 .venv/
 __pycache__/
 fontes/
