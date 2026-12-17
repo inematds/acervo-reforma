@@ -8,7 +8,7 @@
 
 ## What it is
 
-**Does your AI cite the law as it stands today or the version it memorized?** Acervo da Reforma contains the official text of Brazil’s consumption tax reform (IBS and CBS, two Brazilian consumption taxes, and the Selective Tax). The text has been cleaned up, organized into sections, and verified so your AI can search it and cite the right legal provision and article. It’s for anyone who answers client questions, runs a business, or maintains tax software. Repealed provisions are marked, and a program checks the source every day. It’s free and open. All you need is an AI tool that can read files (Claude Code or Codex) or a chat that accepts attachments.
+**Does your AI cite the law as it stands today or the version it memorized?** Acervo da Reforma contains the official text of Brazil’s consumption tax reform (IBS and CBS, two Brazilian consumption taxes, and the Selective Tax). The text has been cleaned up, organized into sections, and verified so your AI can search it and cite the right legal provision and article. It’s for anyone who answers client questions, runs a business, or maintains tax software. Repealed provisions are marked, and a program checks the source every day. It’s free and open. The legal texts are in Portuguese, as published. All you need is an AI tool that can read files (Claude Code or Codex) or a chat that accepts attachments.
 
 ## 📖 User Guide
 
@@ -22,7 +22,7 @@ Complete guide in plain language: **https://inematds.github.io/acervo-reforma/gu
 Open Claude Code or Codex in a folder of your own and paste the following:
 
 ```text
-Read the README and AGENTS.md in the repository at https://github.com/inematds/acervo-reforma. Explain in plain language what the repository contains and what it leaves out. Wait for my approval before installing or changing anything. Once I approve, download the collection into a folder of mine and test the search with the question "advogado tem redução de alíquota do IBS?" (do lawyers get a lower rate of IBS, a Brazilian consumption tax?). The texts are in Portuguese, so search with Portuguese legal terms and answer in English. Then, for every question I ask about tax reform, search the collection before answering and follow the rules in AGENTS.md. Give me a plain-language answer, the legal provision and article number, a direct quote from the text, the date the rule takes effect, and a link to the official source. If you can’t find the answer in the collection, say so. Don’t answer from memory.
+Read the README and AGENTS.md in the repository at https://github.com/inematds/acervo-reforma. Explain in plain language what the repository contains and what it leaves out. Don't install or change anything before I approve. Once I approve, download the archive into a folder of mine and test the search with the question "advogado tem redução de alíquota do IBS?" (do lawyers get a lower rate of IBS, a Brazilian consumption tax?). The texts are in Portuguese, so search with Portuguese legal terms and answer in English. Then, for every question I ask about tax reform, search the archive before answering and follow the rules in AGENTS.md. Give me a plain-language answer, the legal provision and article number, a direct quote from the text, the date the rule takes effect, and a link to the official source. If you can’t find the answer in the archive, say so. Don’t answer from memory.
 ```
 
 ## What's inside
@@ -36,22 +36,22 @@ Read the README and AGENTS.md in the repository at https://github.com/inematds/a
 | [CGIBS Resolution 6/2026](normas/res-cgibs-6/INDICE.md) | Sets out the IBS regulations | **original text**, with a notice in each of the 72 amended articles |
 | [CGIBS Resolutions 13](normas/res-cgibs-13/INDICE.md) and [23/2026](normas/res-cgibs-23/INDICE.md) | Amend the IBS regulations | original text |
 
-As of 17/12/2026, the Management Committee had no official version of the IBS regulations incorporating the amendments. The archive therefore leaves the text unconsolidated and flags each affected article with a link to the revised wording.
+As of December 17, 2026, the Management Committee had no official version of the IBS regulations incorporating the amendments. The archive therefore leaves the text unconsolidated and flags each affected article with a link to the revised wording.
 
 **Phase 2 (not yet included):** NF-e technical notes, laws from states and state capitals, CTN, Simples Nacional, PIS/Cofins, and other legal acts.
 
 ## What we measured
 
-We asked the same 15 questions twice each through the Claude subscription on 17/12/2026. To count as correct, an answer had to give the number specified in the law, and the cited article had to contain that number.
+We asked the same 15 questions twice each through the Claude subscription on December 17, 2026. To count as correct, an answer had to give the number specified in the law, and the cited article had to contain that number.
 
 | Model | | Correct answer | Correct article | "I don't know" | Incorrect |
 |---|---|---|---|---|---|
-| Claude Sonnet 5.5 | without the collection | 22 out of 30 | 22 | 8 | 0 |
-| | with the collection | 30 out of 30 | 30 | 0 | 0 |
-| Claude Haiku 5.5 | without the collection | 7 out of 30 | 0 | 21 | 2 |
-| | with the collection | 29 out of 30 | 27 | 0 | 1 |
-| Claude Haiku 4.5 | without the collection | 0 out of 30 | 0 | 30 | 0 |
-| | with the collection | 27 out of 30 | 21 | 3 | 0 |
+| Claude Sonnet 5.5 | without the archive | 22 out of 30 | 22 | 8 | 0 |
+| | with the archive | 30 out of 30 | 30 | 0 | 0 |
+| Claude Haiku 5.5 | without the archive | 7 out of 30 | 0 | 21 | 2 |
+| | with the archive | 29 out of 30 | 27 | 0 | 1 |
+| Claude Haiku 4.5 | without the archive | 0 out of 30 | 0 | 30 | 0 |
+| | with the archive | 27 out of 30 | 21 | 3 | 0 |
 
 Interpret these results with care. We wrote this small test using short-answer questions, and the prompt instructed the models to say "I don't know" if they would otherwise have to guess. The strongest model already knew the established legal text. Its gaps were in rules introduced in 2026. See [testes/](testes) for the questions, answer key, and all responses.
 
@@ -63,13 +63,13 @@ Interpret these results with care. We wrote this small test using short-answer q
 |---|---|---|---|
 | 1 | Select the legal texts and their official URLs | edit `normas.json` | 🧠 session with Nei |
 | 2 | Download from the official source and compile the texts | `.venv/bin/python acervo/coletar.py` | ⚙️ script |
-| 3 | Have a second reader compare the texts against the originals | `.venv/bin/python acervo/conferir.py` → `TODAS CONFEREM` | ⚙️ script |
+| 3 | Compare the texts against the originals using a different parser | `.venv/bin/python acervo/conferir.py` → `TODAS CONFEREM` | ⚙️ script |
 | 4 | Test the checker and the approval gate | `.venv/bin/python -m unittest testes/test_acervo.py` → `OK` | ⚙️ script |
-| 5 | Check the source daily and publish only approved changes | `.venv/bin/python acervo/atualizar.py --publicar` | ⚙️ timer `acervo-reforma.timer`, 6h40 |
+| 5 | Check the source daily and publish only approved changes | `.venv/bin/python acervo/atualizar.py --publicar` | ⚙️ timer `acervo-reforma.timer`, 6:40 a.m. |
 | 6 | New legal act at the source (exit code 2 from step 5) | add it to `normas.json` and return to step 2 | 🧠 session with Nei |
-| 7 | Answer questions by citing the relevant article | `python3 acervo/buscar.py "assunto"` | 🤖 your AI, following the rules in `AGENTS.md` |
-| 8 | Measure performance with and without the collection | `.venv/bin/python testes/medir.py --modelo <modelo>` | 🤖 `claude -p` |
-| 9 | Update the guide and translations | internal INEMA tools outside this repository (optional for using the collection) | 🧠 session with Nei + 🤖 translator |
+| 7 | Answer questions by citing the relevant article | `python3 acervo/buscar.py "topic in Portuguese"` | 🤖 your AI, following the rules in `AGENTS.md` |
+| 8 | Measure performance with and without the archive | `.venv/bin/python testes/medir.py --modelo <model>` | 🤖 `claude -p` |
+| 9 | Update the guide and translations | internal INEMA tools outside this repository (optional for using the archive) | 🧠 session with Nei + 🤖 translator |
 
 ## Technical setup
 
@@ -104,7 +104,7 @@ The collector identifies itself generically, waits 1 second between requests, an
 - **Articles:** All articles from 1 through the last appear exactly once and in order, including articles with letter suffixes (341-F).
 - **Strikethrough:** The markings match the struck-through text in the original exactly.
 - **Tables:** The table count matches (on Planalto pages).
-- **Limits:** Source accuracy and the date each rule takes effect are outside the scope of these checks.
+- **It does not verify** that the source itself is correct or when each rule takes effect.
 
 ### Daily update (timer)
 
@@ -116,7 +116,7 @@ journalctl --user -u acervo-reforma -n 40      # view the last run
 systemctl --user disable --now acervo-reforma.timer   # stop
 ```
 
-The service expects the folder at `~/projetos/acervo-reforma`. If it’s elsewhere, change the path in the `.service` file. Exit code 0 means nothing changed or a change was accepted. Exit code 1 means verification failed or the source was unavailable, so no files were replaced. It can also mean `PUSH FALHOU` when a change was committed locally and is still waiting to be pushed. Exit code 2 means the source published a legal instrument the collection doesn’t have yet.
+The service expects the folder at `~/projetos/acervo-reforma`. If it’s elsewhere, change the path in the `.service` file. Exit code 0 means nothing changed or a change was accepted. Exit code 1 means verification failed or the source was unavailable, so no files were replaced. It can also mean `PUSH FALHOU` when a change was committed locally and is still waiting to be pushed. Exit code 2 means the source published a legal instrument the archive doesn’t have yet.
 
 ### Files
 

@@ -135,7 +135,7 @@ Escreva acervo/conferir.py. Ele compara normas/ com fontes/ lendo o original por
 
 **Confira:** a última linha do primeiro é `TODAS CONFEREM`; a do segundo é `OK`.
 
-Construindo do zero, grave agora o primeiro commit. A rotina diária e a medição dependem dele:
+Construindo do zero, grave agora o primeiro commit. A rotina diária compara com ele (numa máquina nova, o git pede antes o seu nome e e-mail):
 
 ```bash
 git add -A && git commit -m "acervo: primeira coleta conferida"
@@ -169,6 +169,12 @@ python3 acervo/buscar.py --artigo 127 --norma lc-214
 A busca é por palavras, não por sentido: "desconto" não acha "redução de alíquota". Quem traduz a sua fala para os termos da lei é a IA, pela regra 1 do `AGENTS.md`. Buscando à mão, tente o termo da lei, e use `--norma lc-214` para ver só a lei ou `-n 8` para ver mais resultados.
 
 Agora abra o Claude Code ou o Codex nesta pasta e pergunte do seu jeito.
+
+Construindo do zero, grave outro commit. A medição do passo 7 usa a cópia do último commit; sem isto, ela roda sem a busca e sem as regras:
+
+```bash
+git add -A && git commit -m "acervo: busca e regras da IA"
+```
 
 ### Passo 7 · Medir se adiantou
 
@@ -206,6 +212,7 @@ Para publicar sozinho, a pasta precisa apontar para um repositório seu, e o `gi
 
 ```bash
 git remote set-url origin git@github.com:<SUA_CONTA>/<SEU_REPO>.git   # pasta criada do zero: git remote add origin …
+git add -A && git commit -m "acervo: medição e rotina diária"   # só se construiu do zero
 git push -u origin main
 ```
 

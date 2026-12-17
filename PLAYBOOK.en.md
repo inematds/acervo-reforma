@@ -18,14 +18,14 @@ flowchart LR
 
 ## 2. Before you start
 
-| What you need | What it's for | Cost (17/12/2026) |
+| What you need | What it's for | Cost (December 17, 2026) |
 |---|---|---|
 | Linux with Python 3.12 and git | running the programs | free |
 | `pdftotext` (`poppler-utils` package) | a second tool for reading PDFs | free |
 | Claude Code or Codex | building the archive and asking questions afterward | the subscription you already have |
 | About 50 MB of free space, excluding libraries | source files and extracted text | — |
 
-On Ubuntu, install anything you're missing with `sudo apt install git poppler-utils python3-venv` and verify the installation with `pdftotext -v`. Tested on Ubuntu with Python 3.12.3. Windows and Mac were outside the scope of testing. Search uses only the Python standard library. The collector uses the additional libraries.
+On Ubuntu, install anything you're missing with `sudo apt install git poppler-utils python3-venv` and verify the installation with `pdftotext -v`. Tested on Ubuntu with Python 3.12.3. It has not been tested on Windows or Mac. Search uses only the Python standard library. The collector uses the additional libraries.
 
 ## 3. The final directory tree
 
@@ -82,9 +82,9 @@ printf '.venv/\n__pycache__/\nfontes/\n' > .gitignore
 Each legal act has an entry in `normas.json`. The example covers IBS and CBS, two Brazilian taxes.
 
 ```json
-{"id": "lc-214", "nome": "Complementary Law No. 214 of January 16, 2025", "curto": "LC 214/2025",
- "assunto": "Establishes IBS, CBS, and the Selective Tax", "tipo": "html",
- "forma": "Compiled by Planalto, with the previous wording struck through",
+{"id": "lc-214", "nome": "Lei Complementar nº 214, de 16 de janeiro de 2025", "curto": "LC 214/2025",
+ "assunto": "Institui o IBS, a CBS e o Imposto Seletivo", "tipo": "html",
+ "forma": "compilado pelo Planalto, com a redação anterior tachada",
  "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "inicio": "LEI COMPLEMENTAR Nº 214"}
 ```
 
@@ -105,7 +105,7 @@ Copy [normas.json](normas.json) from the repository to your folder. If you’re 
 🤖 Prompt for building it yourself
 
 ```text
-Write acervo/comum.py and acervo/coletar.py. Keep only what the programs share in comum.py: the paths (normas/, fontes/, and the manifest), the notice that the copy is unofficial, the strikethrough markers, and the code that reads normas.json. Have coletar.py read normas.json, download each legal act ONLY from the official URL listed there, save the raw copy in fontes/, and write the Markdown text to normas/<id>/. For long laws, use one file per title or book and include INDICE.md. Begin each file with the legal act, part, articles, source, collection date, form, source hash, and the notice that the copy is unofficial. Give each article of the act a heading in the form "#### Art. N". When the act quotes an article from another law, prefix the line with ">" to keep it out of the act’s article headings. Render text struck through in the source with strikethrough and the marker [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Preserve tables and annexes. For PDFs, start at pagina_inicial. For an act with alterada_por, add a "> ⚠️" line to each amended article. Identify the amending act and link to the file with the new wording. Keep the two versions separate. Write normas/manifesto.json with the URL, hash, date, last article, and file count for each act. Change the date only if the hash changes, and strip the code that Planalto changes on each visit before computing the hash. Support --sem-baixar, --so <id>, and --saida <pasta>. At the end, print one line per act in this format: "lc-214  43 arquivos  até o art. 544". Identify yourself generically, wait 1 second between requests, and stop if the site denies access. Respect any blocks.
+Write acervo/comum.py and acervo/coletar.py. Keep only what the programs share in comum.py: the paths (normas/, fontes/, and the manifest), the notice that the copy is unofficial, the strikethrough markers, and the code that reads normas.json. Have coletar.py read normas.json, download each legal act ONLY from the official URL listed there, save the raw copy in fontes/, and write the Markdown text to normas/<id>/. For long laws, use one file per title or book and include INDICE.md. Begin each file with the legal act, part, articles, source, collection date, form, source hash, and the notice that the copy is unofficial. Give each article of the act a heading in the form "#### Art. N". When the act quotes an article from another law, prefix the line with ">" to keep it out of the act’s article headings. Render text struck through in the source with strikethrough and the marker [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Preserve tables and annexes. For PDFs, start at pagina_inicial. For an act with alterada_por, add a "> ⚠️" line to each amended article. Identify the amending act and link to the file with the new wording. Do not merge or consolidate the texts on your own. Write normas/manifesto.json with the URL, hash, date, last article, and file count for each act. Change the date only if the hash changes, and strip the code that Planalto changes on each visit before computing the hash. Support --sem-baixar, --so <id>, and --saida <pasta>. At the end, print one line per act in this format: "lc-214  43 arquivos  até o art. 544". Identify yourself generically, wait 1 second between requests, and stop if the site denies access. Do not try to bypass any block.
 ```
 
 ```bash
@@ -135,7 +135,7 @@ Write acervo/conferir.py. Have it compare normas/ with fontes/ by reading the or
 
 **Check** — The first command ends with `TODAS CONFEREM`, and the second ends with `OK`.
 
-If you’re building from scratch, make the first commit now. The daily routine and the evaluation depend on it.
+If you’re building from scratch, make the first commit now. The daily routine compares against it (on a new machine, git first asks for your name and email):
 
 ```bash
 git add -A && git commit -m "acervo: primeira coleta conferida"
@@ -166,9 +166,15 @@ python3 acervo/buscar.py --artigo 127 --norma lc-214
 
 **Check** — The first command returns `Art. 202` of the IBS regulations followed by `Art. 127` of LC 214. The second shows that article in full, along with the source link.
 
-The search matches words literally. Searching for “desconto” (discount) won’t find “redução de alíquota” (tax rate reduction). Under rule 1 in `AGENTS.md`, the AI turns your wording into the terms used in the law. When searching manually, try the term used in the law. Use `--norma lc-214` to search only that law or `-n 8` to see more results.
+The texts are in Portuguese, and the search matches words literally. Searching for “desconto” (discount) won’t find “redução de alíquota” (tax rate reduction). Under rule 1 in `AGENTS.md`, the AI turns your wording into the terms used in the law. When searching manually, try the term used in the law. Use `--norma lc-214` to search only that law or `-n 8` to see more results.
 
 Now open Claude Code or Codex in this folder and ask in your own words.
+
+If you’re building from scratch, make another commit. The evaluation in step 7 uses a copy of the latest commit; without this, it runs without the search and the rules:
+
+```bash
+git add -A && git commit -m "acervo: busca e regras da IA"
+```
 
 ### Step 7 · Measure whether it helped
 
@@ -179,7 +185,7 @@ Write the questions and answer key **before** running the evaluation, and includ
 🤖 Prompt
 
 ```text
-Write testes/medir.py. Have it read testes/perguntas.json and ask `claude -p` each question under two conditions: without the archive (in an empty folder with no tools) and with the archive (a copy of the latest commit, excluding testes/ and allowing only search and file reading). Use the same question and requested answer format in both conditions. Tell it to say "não sei" when it’s unsure. Before asking each question, check that the answer key’s value actually appears in the cited article. Grade each response using explicit rules, without another AI: Does the response include the value? Does the cited article exist and contain that value? Count correct answers, correct article citations, "não sei" responses, and incorrect answers. Support --modelo, --vezes, and --saida.
+Write testes/medir.py. Have it read testes/perguntas.json and ask `claude -p` each question under two conditions: without the archive (in an empty folder with no tools) and with the archive (a copy of the latest commit, excluding testes/ and allowing only search and file reading). Use the same question and requested answer format in both conditions. Tell it to say "não sei" (I don’t know) instead of guessing. Before asking each question, check that the answer key’s value actually appears in the cited article. Grade each response using explicit rules, without another AI: Does the response include the value? Does the cited article exist and contain that value? Count correct answers, correct article citations, "não sei" responses, and incorrect answers. Support --modelo, --vezes, and --saida.
 ```
 
 ```bash
@@ -197,7 +203,7 @@ This sends 60 questions to `claude -p` (15 × 2 conditions × 2 runs) and counts
 🤖 The prompt:
 
 ```text
-Write acervo/atualizar.py. It runs the collector in a temporary directory, runs the verifier on that directory, and replaces normas/ only if all checks pass. If collection fails or verification fails, leave everything untouched and exit with 1. If normas/ matches the latest commit, print "Sem mudança na fonte." If it changed, print "MUDOU:" followed by the list of changes. --commit creates a commit containing only changes to normas/. --publicar also runs git push. If the page monitored through normas.json lists a file missing from the collection, report it and exit with 2. Reject --commit and --publicar if normas/ already has uncommitted changes. Test the "no changes" and "verification failed" cases in a copy. Then write systemd/acervo-reforma.service (runs atualizar.py --publicar with time and memory limits) and systemd/acervo-reforma.timer (every day at 6:40 a.m.).
+Write acervo/atualizar.py. It runs the collector in a temporary directory, runs the verifier on that directory, and replaces normas/ only if all checks pass. If collection fails or verification fails, leave everything untouched and exit with 1. If normas/ matches the latest commit, print "Sem mudança na fonte." If it changed, print "MUDOU:" followed by the list of changes. --commit creates a commit containing only changes to normas/. --publicar also runs git push. If the page monitored through normas.json lists a file missing from the archive, report it and exit with 2. Reject --commit and --publicar if normas/ already has uncommitted changes. Test the "no changes" and "verification failed" cases in a copy. Then write systemd/acervo-reforma.service (runs atualizar.py --publicar with time and memory limits) and systemd/acervo-reforma.timer (every day at 6:40 a.m.).
 ```
 
 Enable the timer only after steps 3 and 4 pass twice in a row, and first run a test **without publishing anything**: `.venv/bin/python acervo/atualizar.py` → `Sem mudança na fonte.` (if the law has changed, `MUDOU:` appears with the list of changes).
@@ -205,7 +211,8 @@ Enable the timer only after steps 3 and 4 pass twice in a row, and first run a t
 For automatic publishing, the local directory must point to a repository you own, and `git push` must work without prompting for a password. If you cloned our repository, update the remote URL:
 
 ```bash
-git remote set-url origin git@github.com:<SUA_CONTA>/<SEU_REPO>.git   # if you created the directory from scratch: git remote add origin …
+git remote set-url origin git@github.com:<YOUR_ACCOUNT>/<YOUR_REPO>.git   # if you created the directory from scratch: git remote add origin …
+git add -A && git commit -m "acervo: medição e rotina diária"   # only if you built it from scratch
 git push -u origin main
 ```
 
@@ -217,7 +224,7 @@ systemctl --user daemon-reload && systemctl --user enable --now acervo-reforma.t
 
 - **Path:** The service expects the directory at `~/projetos/acervo-reforma`. If it’s elsewhere, update the path in the `.service` file.
 - **Did it run?** `systemctl --user list-timers acervo-reforma.timer` and `journalctl --user -u acervo-reforma -n 40`.
-- **Exit codes:** 0 = no changes or the changes passed verification. 1 = verification failed or the source was unavailable, so nothing was replaced, or `PUSH FALHOU`, meaning the changes were committed locally and are still waiting to be pushed. 2 = the source published a legal act that the collection does not yet include.
+- **Exit codes:** 0 = no changes or the changes passed verification. 1 = verification failed or the source was unavailable, so nothing was replaced, or `PUSH FALHOU`, meaning the changes were committed locally and are still waiting to be pushed. 2 = the source published a legal act that the archive does not yet include.
 - **Stop:** `systemctl --user disable --now acervo-reforma.timer`.
 
 ## 6. When Things Go Wrong

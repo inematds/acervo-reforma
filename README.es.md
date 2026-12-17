@@ -8,7 +8,7 @@
 
 ## Qué es
 
-**¿Tu IA cita la ley vigente o la que memorizó?** El Acervo da Reforma reúne el texto oficial de la Reforma Tributaria sobre el consumo (IBS y CBS, tributos brasileños, e Impuesto Selectivo). El texto está limpio, dividido y verificado para que tu IA pueda buscar y responder con la norma y el artículo correctos. Sirve para quienes responden consultas de clientes, tienen una empresa o administran sistemas fiscales. Las disposiciones derogadas están marcadas y un programa revisa la fuente todos los días. Es gratis y abierto. Necesitas una IA que lea archivos (Claude Code o Codex) o un chat que acepte archivos adjuntos.
+**¿Tu IA cita la ley vigente o la que memorizó?** El Acervo da Reforma reúne el texto oficial de la Reforma Tributaria sobre el consumo (IBS y CBS, tributos brasileños, e Impuesto Selectivo). El texto está limpio, dividido y verificado para que tu IA pueda buscar y responder con la norma y el artículo correctos. Sirve para quienes responden consultas de clientes, tienen una empresa o administran sistemas fiscales. Las disposiciones derogadas están marcadas y un programa revisa la fuente todos los días. Es gratis y abierto. Los textos legales están en portugués, como se publicaron. Necesitas una IA que lea archivos (Claude Code o Codex) o un chat que acepte archivos adjuntos.
 
 ## 📖 Guía de uso
 
@@ -22,7 +22,7 @@ Guía completa, sin tecnicismos: **https://inematds.github.io/acervo-reforma/gui
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/acervo-reforma (el README y el AGENTS.md). Explícame en lenguaje sencillo qué contiene y qué queda fuera. No instales ni cambies nada hasta que te dé permiso. Cuando te dé permiso, descarga el acervo en una carpeta mía y prueba la búsqueda con esta pregunta: "advogado tem redução de alíquota do IBS?" (¿los abogados tienen una tasa reducida del IBS, un impuesto brasileño?). Los textos están en portugués: busca con los términos legales en portugués y responde en español. Después, cada vez que te pregunte sobre la reforma tributaria, busca en el acervo antes de responder y sigue las reglas del AGENTS.md. Dame la respuesta en lenguaje sencillo, la norma y el artículo, una copia del fragmento pertinente, desde cuándo se aplica la regla y el enlace a la fuente oficial. Si no encuentras la respuesta en el acervo, dilo. No respondas de memoria.
+Lee el repositorio https://github.com/inematds/acervo-reforma (el README y el AGENTS.md). Explícame en lenguaje sencillo qué contiene y qué queda fuera. No instales ni cambies nada hasta que te dé permiso. Cuando te dé permiso, descarga el acervo en una carpeta mía y prueba la búsqueda con esta pregunta: "advogado tem redução de alíquota do IBS?" (¿los abogados tienen una alícuota reducida del IBS, un impuesto brasileño?). Los textos están en portugués: busca con los términos legales en portugués y responde en español. Después, cada vez que te pregunte sobre la reforma tributaria, busca en el acervo antes de responder y sigue las reglas del AGENTS.md. Dame la respuesta en lenguaje sencillo, la norma y el artículo, una copia del fragmento pertinente, desde cuándo se aplica la regla y el enlace a la fuente oficial. Si no encuentras la respuesta en el acervo, dilo. No respondas de memoria.
 ```
 
 ## Qué contiene
@@ -36,7 +36,7 @@ Lee el repositorio https://github.com/inematds/acervo-reforma (el README y el AG
 | [Resolución CGIBS 6/2026](normas/res-cgibs-6/INDICE.md) | Reglamento del IBS | **original**, con un aviso en los 72 artículos modificados |
 | [Resoluciones CGIBS 13](normas/res-cgibs-13/INDICE.md) y [23/2026](normas/res-cgibs-23/INDICE.md) | Modifican el reglamento del IBS | texto original |
 
-Al 17/12/2026, el Comité Gestor aún no contaba con una versión oficial del reglamento del IBS que incorporara todos los cambios. Por eso, el acervo incluye un aviso en cada artículo modificado y remite a la nueva redacción.
+Al 17/12/2026, el Comité Gestor aún no contaba con una versión oficial del reglamento del IBS que incorporara todos los cambios. Por eso, el acervo no consolida los cambios por su cuenta: incluye un aviso en cada artículo modificado y remite a la nueva redacción.
 
 **Fase 2 (aún no disponible):** notas técnicas de la NF-e, leyes de los estados y sus capitales, CTN, Simples Nacional, PIS/Cofins y otros actos.
 
@@ -65,9 +65,9 @@ Lee estos resultados con cautela. Es una prueba pequeña que redactamos nosotros
 | 2 | Descargar los documentos de la fuente oficial y preparar los textos | `.venv/bin/python acervo/coletar.py` | ⚙️ script |
 | 3 | Comparar los textos con el original mediante otro lector | `.venv/bin/python acervo/conferir.py` → `TODAS CONFEREM` | ⚙️ script |
 | 4 | Probar el verificador y el control de publicación | `.venv/bin/python -m unittest testes/test_acervo.py` → `OK` | ⚙️ script |
-| 5 | Revisar la fuente todos los días y publicar solo lo aprobado | `.venv/bin/python acervo/atualizar.py --publicar` | ⚙️ temporizador `acervo-reforma.timer`, 6h40 |
+| 5 | Revisar la fuente todos los días y publicar solo lo aprobado | `.venv/bin/python acervo/atualizar.py --publicar` | ⚙️ temporizador `acervo-reforma.timer`, 6:40 |
 | 6 | Nueva disposición en la fuente (código de salida 2 del paso 5) | incluirla en `normas.json` y volver al paso 2 | 🧠 sesión con Nei |
-| 7 | Responder preguntas citando el artículo | `python3 acervo/buscar.py "assunto"` | 🤖 tu IA, según las reglas de `AGENTS.md` |
+| 7 | Responder preguntas citando el artículo | `python3 acervo/buscar.py "tema en portugués"` | 🤖 tu IA, según las reglas de `AGENTS.md` |
 | 8 | Medir con y sin el acervo | `.venv/bin/python testes/medir.py --modelo <modelo>` | 🤖 `claude -p` |
 | 9 | Actualizar la guía y las traducciones | herramientas internas de INEMA, fuera de este repositorio y opcionales para usar el acervo | 🧠 sesión con Nei + 🤖 traductor |
 
@@ -100,11 +100,11 @@ El recolector se identifica de forma genérica, espera 1 segundo entre solicitud
 
 ### Qué confirma el verificador y qué queda fuera de la verificación
 
-- **Texto**. Contiene las mismas letras, en el mismo orden (los espacios no cuentan). En el PDF, los guiones se cuentan por separado porque `pdftotext` elimina el guion al final de la línea. Los anexos se comparan por la cantidad de letras y la numeración de los incisos.
+- **Texto**. Contiene las mismas letras, en el mismo orden (los espacios no cuentan). En el PDF, los guiones se cuentan por separado porque `pdftotext` elimina el guion al final de la línea. Los anexos se comparan por la cantidad de letras y la numeración de los ítems.
 - **Artículos**. Aparecen en orden, del 1 al último, sin omisiones ni repeticiones. Se incluyen los artículos con letra (341-F).
 - **Tachado**. Las marcas corresponden exactamente a lo que aparece tachado en el original.
 - **Tablas**. Se conserva la misma cantidad (en las páginas del Planalto).
-- **Fuera de la verificación**. La exactitud de la fuente y la fecha de entrada en vigor de cada regla.
+- **No confirma** que la fuente sea correcta ni desde cuándo se aplica cada regla.
 
 ### Actualización diaria (temporizador)
 

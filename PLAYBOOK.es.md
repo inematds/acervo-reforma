@@ -1,6 +1,6 @@
 # Playbook: construir el Acervo da Reforma desde cero
 
-> **No oficial. Consulte el Diario Oficial de Brasil.** Este manual explica cómo crear una copia para consulta. No constituye un dictamen jurídico ni contable.
+> **No oficial. Consulta el Diario Oficial de Brasil.** Este manual explica cómo crear una copia para consulta. No constituye un dictamen jurídico ni contable.
 
 ## 1. Lo que vas a construir
 
@@ -82,9 +82,9 @@ printf '.venv/\n__pycache__/\nfontes/\n' > .gitignore
 Cada norma corresponde a una entrada en `normas.json`:
 
 ```json
-{"id": "lc-214", "nome": "Ley Complementaria n.º 214, del 16 de enero de 2025", "curto": "LC 214/2025",
- "assunto": "Establece el IBS y la CBS (tributos brasileños sobre el consumo) y el Impuesto Selectivo", "tipo": "html",
- "forma": "compilado por el Planalto, con la redacción anterior tachada",
+{"id": "lc-214", "nome": "Lei Complementar nº 214, de 16 de janeiro de 2025", "curto": "LC 214/2025",
+ "assunto": "Institui o IBS, a CBS e o Imposto Seletivo", "tipo": "html",
+ "forma": "compilado pelo Planalto, com a redação anterior tachada",
  "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "inicio": "LEI COMPLEMENTAR Nº 214"}
 ```
 
@@ -105,7 +105,7 @@ Copia el [normas.json](normas.json) del repositorio a tu carpeta. Si vas a traba
 🤖 La instrucción, si vas a construirlo:
 
 ```text
-Escribe acervo/comum.py y acervo/coletar.py. En comum.py guarda únicamente lo que comparten los programas: las rutas (normas/, fontes/, manifiesto), el texto del aviso de que la copia no es oficial, las marcas de texto tachado y la lógica para leer normas.json. El programa coletar.py lee normas.json, descarga cada norma SOLO desde la dirección oficial indicada allí, guarda la copia original en fontes/ y escribe el texto en Markdown en normas/<id>/. Para las leyes extensas, genera un archivo por título o libro y un INDICE.md. Cada archivo comienza con la norma, la parte, los artículos, la fuente, la fecha de recopilación, la forma, el hash de la fuente y el aviso de que la copia no es oficial. Convierte cada artículo de la norma en un encabezado "#### Art. N". Si aparece entre comillas un artículo de otra ley, marca la línea con ">" para distinguir la cita. Conserva el tachado del texto que aparece tachado en la fuente y añade la marca [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Conserva las tablas y los anexos. En los PDF, empieza en pagina_inicial. Si una norma tiene alterada_por, añade a cada artículo modificado una línea "> ⚠️" que indique qué norma lo modificó y apunte al archivo con la nueva redacción. Evita consolidar los textos por tu cuenta. Guarda en normas/manifesto.json la URL, el hash, la fecha, el último artículo y la cantidad de archivos de cada norma. Actualiza la fecha solo si cambia el hash y elimina el código que el Planalto cambia en cada visita antes de calcular el hash. Opciones: --sem-baixar, --so <id> y --saida <pasta>. Al final, imprime una línea por norma con este formato: "lc-214  43 arquivos  até o art. 544". Identifícate de forma genérica, espera 1 segundo entre solicitudes y detente si el sitio rechaza la solicitud. Respeta cualquier bloqueo.
+Escribe acervo/comum.py y acervo/coletar.py. En comum.py guarda únicamente lo que comparten los programas: las rutas (normas/, fontes/, manifiesto), el texto del aviso de que la copia no es oficial, las marcas de texto tachado y la lógica para leer normas.json. El programa coletar.py lee normas.json, descarga cada norma SOLO desde la dirección oficial indicada allí, guarda la copia original en fontes/ y escribe el texto en Markdown en normas/<id>/. Para las leyes extensas, genera un archivo por título o libro y un INDICE.md. Cada archivo comienza con la norma, la parte, los artículos, la fuente, la fecha de recopilación, la forma, el hash de la fuente y el aviso de que la copia no es oficial. Convierte cada artículo de la norma en un encabezado "#### Art. N". Si aparece entre comillas un artículo de otra ley, marca la línea con ">" para distinguir la cita. Conserva el tachado del texto que aparece tachado en la fuente y añade la marca [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Conserva las tablas y los anexos. En los PDF, empieza en pagina_inicial. Si una norma tiene alterada_por, añade a cada artículo modificado una línea "> ⚠️" que indique qué norma lo modificó y apunte al archivo con la nueva redacción. No consolides los textos por tu cuenta. Guarda en normas/manifesto.json la URL, el hash, la fecha, el último artículo y la cantidad de archivos de cada norma. Actualiza la fecha solo si cambia el hash. Antes de calcularlo, elimina siempre el código que el Planalto cambia en cada visita. Opciones: --sem-baixar, --so <id> y --saida <pasta>. Al final, imprime una línea por norma con este formato: "lc-214  43 arquivos  até o art. 544". Identifícate de forma genérica, espera 1 segundo entre solicitudes y detente si el sitio rechaza la solicitud. No eludas ningún bloqueo.
 ```
 
 ```bash
@@ -125,7 +125,7 @@ La verificación debe ser independiente de la preparación de la copia. Si ambas
 🤖 La instrucción:
 
 ```text
-Escribe acervo/conferir.py. Debe comparar normas/ con fontes/ leyendo el original por OTRA vía: html.parser de la biblioteca estándar para HTML y pdftotext para PDF. Del proyecto importa únicamente comum.py. Rechaza la copia si falta, sobra o cambia de lugar alguna letra, si los artículos no van del 1 al último en orden y sin saltos ni repeticiones, si falta la marca de un fragmento tachado en el original o se añade donde no corresponde, si cambia la cantidad de tablas, si falta un campo en el encabezado o si el hash no coincide. Indica en una línea por elemento qué verificaste. Termina con la línea "TODAS CONFEREM" y el código de salida 0 solo si todo pasa. En caso contrario, indica cuántas normas fueron rechazadas y sal con el código 1. Acepta --acervo <pasta>. Luego escribe testes/test_acervo.py con unittest. Introduce errores deliberados en la copia (eliminar un artículo, repetir otro, cambiar una palabra, quitar la marca de texto derogado y eliminar una tabla). Demuestra que la verificación rechaza cada uno de esos cambios y acepta la copia correcta aunque cambien los espacios.
+Escribe acervo/conferir.py. Debe comparar normas/ con fontes/ leyendo el original por OTRA vía: html.parser de la biblioteca estándar para HTML y pdftotext para PDF. Del proyecto importa únicamente comum.py, nada del recolector. Rechaza la copia si falta, sobra o cambia de lugar alguna letra, si los artículos no van del 1 al último en orden y sin saltos ni repeticiones, si falta la marca de un fragmento tachado en el original o se añade donde no corresponde, si cambia la cantidad de tablas, si falta un campo en el encabezado o si el hash no coincide. Indica en una línea por elemento qué verificaste. Termina con la línea "TODAS CONFEREM" y el código de salida 0 solo si todo pasa. En caso contrario, indica cuántas normas fueron rechazadas y sal con el código 1. Acepta --acervo <pasta>. Luego escribe testes/test_acervo.py con unittest. Introduce errores deliberados en la copia (eliminar un artículo, repetir otro, cambiar una palabra, quitar la marca de texto derogado y eliminar una tabla). Demuestra que la verificación rechaza cada uno de esos cambios y acepta la copia correcta aunque cambien los espacios.
 ```
 
 ```bash
@@ -135,7 +135,7 @@ Escribe acervo/conferir.py. Debe comparar normas/ con fontes/ leyendo el origina
 
 **Verifica:** la última línea del primer comando es `TODAS CONFEREM` y la del segundo es `OK`.
 
-Si estás construyendo el proyecto desde cero, crea ahora el primer commit. La rutina diaria y la medición dependen de él:
+Si estás construyendo el proyecto desde cero, crea ahora el primer commit. La rutina diaria compara con él (en una máquina nueva, git pide antes tu nombre y tu correo):
 
 ```bash
 git add -A && git commit -m "acervo: primeira coleta conferida"
@@ -166,9 +166,15 @@ python3 acervo/buscar.py --artigo 127 --norma lc-214
 
 **Verifica:** el primer comando devuelve el `Art. 202` del reglamento del IBS, seguido del `Art. 127` de la LC 214. El segundo muestra ese artículo completo, con el enlace a la fuente.
 
-La búsqueda compara palabras literalmente. Buscar «descuento» no encuentra «reducción de la tasa». La IA convierte tu pregunta en términos de la ley, según la regla 1 de `AGENTS.md`. Si buscas a mano, prueba con el término que usa la ley. Usa `--norma lc-214` para ver solo esa ley o `-n 8` para ver más resultados.
+Los textos están en portugués y la búsqueda compara palabras literalmente: «desconto» no encuentra «redução de alíquota». La IA convierte tu pregunta en los términos de la ley, en portugués, según la regla 1 de `AGENTS.md`. Si buscas a mano, usa el término de la ley en portugués. Usa `--norma lc-214` para ver solo esa ley o `-n 8` para ver más resultados.
 
 Ahora abre Claude Code o Codex en esta carpeta y pregunta con tus propias palabras.
+
+Si construyes desde cero, crea otro commit. La medición del paso 7 usa la copia del último commit; sin esto, se ejecuta sin la búsqueda y sin las reglas:
+
+```bash
+git add -A && git commit -m "acervo: busca e regras da IA"
+```
 
 ### Paso 7 · Medir si mejoraron las respuestas
 
@@ -179,7 +185,7 @@ Escribe las preguntas y las respuestas esperadas **antes** de medir. Incluye el 
 🤖 La instrucción:
 
 ```text
-Escribe testes/medir.py. Debe leer testes/perguntas.json y hacerle cada pregunta a `claude -p` en dos condiciones: sin el acervo (carpeta vacía, sin herramientas) y con el acervo (copia del último commit, sin la carpeta testes/, con acceso únicamente a la búsqueda y la lectura de archivos). Usa la misma pregunta y el mismo formato de respuesta en ambas condiciones. Indica que debe responder "não sei" si tendría que adivinar. Antes de hacer la pregunta, verifica que el valor esperado aparezca en el artículo citado. Califica mediante reglas, sin recurrir a otra IA. ¿La respuesta incluye el valor esperado? ¿El artículo citado existe y contiene ese valor? Cuenta los aciertos, las citas del artículo correcto, las respuestas "não sei" y los errores. Opciones: --modelo, --vezes y --saida.
+Escribe testes/medir.py. Debe leer testes/perguntas.json y hacerle cada pregunta a `claude -p` en dos condiciones: sin el acervo (carpeta vacía, sin herramientas) y con el acervo (copia del último commit, sin la carpeta testes/, con acceso únicamente a la búsqueda y la lectura de archivos). Usa la misma pregunta y el mismo formato de respuesta en ambas condiciones. Indica que debe responder "não sei" (no sé) en vez de adivinar. Antes de hacer la pregunta, verifica que el valor esperado aparezca en el artículo citado. Califica mediante reglas, sin recurrir a otra IA. ¿La respuesta incluye el valor esperado? ¿El artículo citado existe y contiene ese valor? Cuenta los aciertos, las citas del artículo correcto, las respuestas "não sei" y los errores. Opciones: --modelo, --vezes y --saida.
 ```
 
 ```bash
@@ -194,10 +200,10 @@ Son 60 preguntas a `claude -p` (15 × 2 condiciones × 2 veces) que consumen par
 
 **Quién lo hace:** ⚙️ `acervo/atualizar.py` ([en el repositorio](acervo/atualizar.py)), ejecutado por el temporizador
 
-🤖 La solicitud:
+🤖 La instrucción:
 
 ```text
-Escribe acervo/atualizar.py. Ejecuta el recolector en una carpeta temporal, pasa el verificador en esa carpeta y reemplaza normas/ solo si todo coincide. Si falla la recolección o el verificador detecta un problema, no modifiques nada y termina con el código 1. Si normas/ sigue igual que en el último commit, muestra "Sem mudança na fonte." Si cambió, muestra "MUDOU:" seguido de la lista. --commit crea un commit que solo incluye normas/ y --publicar también ejecuta git push. Si la página que se monitorea en normas.json contiene un archivo que el acervo no reconoce, avisa y termina con el código 2. Rechaza --commit y --publicar si normas/ ya tiene cambios sin registrar en un commit. Prueba en una copia los casos en que no hay cambios y en que falla la verificación. Luego escribe systemd/acervo-reforma.service (ejecuta atualizar.py --publicar, con límites de tiempo y memoria) y systemd/acervo-reforma.timer (todos los días a las 6h40).
+Escribe acervo/atualizar.py. Ejecuta el recolector en una carpeta temporal, pasa el verificador en esa carpeta y reemplaza normas/ solo si todo coincide. Si falla la recolección o el verificador detecta un problema, no modifiques nada y termina con el código 1. Si normas/ sigue igual que en el último commit, muestra "Sem mudança na fonte." Si cambió, muestra "MUDOU:" seguido de la lista. --commit crea un commit que solo incluye normas/ y --publicar también ejecuta git push. Si la página que se monitorea en normas.json contiene un archivo que el acervo no reconoce, avisa y termina con el código 2. Rechaza --commit y --publicar si normas/ ya tiene cambios sin registrar en un commit. Prueba en una copia los casos en que no hay cambios y en que falla la verificación. Luego escribe systemd/acervo-reforma.service (ejecuta atualizar.py --publicar, con límites de tiempo y memoria) y systemd/acervo-reforma.timer (todos los días a las 6:40).
 ```
 
 Actívalo solo después de que los pasos 3 y 4 se completen correctamente dos veces seguidas. Primero haz una prueba **sin publicar nada** con `.venv/bin/python acervo/atualizar.py` → `Sem mudança na fonte.` (si la ley cambió, aparece `MUDOU:` seguido de la lista).
@@ -205,7 +211,8 @@ Actívalo solo después de que los pasos 3 y 4 se completen correctamente dos ve
 Para que la publicación sea automática, la carpeta debe apuntar a un repositorio tuyo y `git push` debe funcionar sin pedir contraseña. Si clonaste nuestro repositorio, cambia la dirección:
 
 ```bash
-git remote set-url origin git@github.com:<SUA_CONTA>/<SEU_REPO>.git   # carpeta creada desde cero: git remote add origin …
+git remote set-url origin git@github.com:<TU_CUENTA>/<TU_REPO>.git   # carpeta creada desde cero: git remote add origin …
+git add -A && git commit -m "acervo: medição e rotina diária"   # solo si lo construiste desde cero
 git push -u origin main
 ```
 
