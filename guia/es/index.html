@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acervo de la Reforma — tu IA responde con el artículo vigente</title>
+<meta name="description" content="¿Tu IA cita la ley vigente o la que aprendió? El texto oficial de la Reforma Tributaria, depurado y organizado en secciones para que tu IA responda con la norma y el artículo. Gratis.">
+<meta property="og:title" content="¿Tu IA cita la ley vigente o la que aprendió?">
+<meta property="og:description" content="El texto oficial de la Reforma Tributaria, listo para que tu IA cite el artículo. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/acervo-reforma/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/acervo-reforma/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/acervo-reforma/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/acervo-reforma/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.estante{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.estante li{display:grid;grid-template-columns:9.2em 1fr 2em;align-items:center;gap:10px;font-size:.86rem}
+.estante i{height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--fill) 0 5px,transparent 5px 7px);width:0;transition:width .6s}
+.estante li.on i{width:var(--w)}
+.estante span{text-align:right;font-weight:700}
+.scan .soma{margin:14px 0 0;font:600 .86rem Sora,sans-serif;text-align:center}
+.tira{margin:0 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:500 .95rem Inter,sans-serif;display:flex;flex-wrap:wrap;gap:.35em;align-items:center}
+.tira em{margin-left:auto;font:700 .78rem Sora,sans-serif;font-style:normal;padding:.2em .7em;border-radius:99px}
+.tira.ok em{background:#14532d;color:#dcfce7}.tira.no em{background:#7f1d1d;color:#fee2e2}
+.tira .erro{color:var(--bad);font-weight:700;text-decoration:underline wavy}
+.troca{text-align:center;padding:6px 0}
+.troca .velho,.troca .novo{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px;max-width:270px;margin:0 auto}
+.troca small{display:block;color:var(--mut)}.troca b{font:800 1.7rem Sora,sans-serif}
+.troca .velho i{position:absolute;left:14%;right:14%;top:66%;height:4px;background:var(--bad);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.troca .velho i.on{transform:scaleX(1)}
+.troca .selo{margin:8px 0;font:600 .78rem Sora,sans-serif;color:var(--bad)}
+.troca .novo{background:var(--fill);color:#0c0c10;border-color:transparent}.troca .novo small{color:#3a3108}
+.ronda{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--line);display:grid;gap:10px}
+.ronda li{display:flex;gap:10px;align-items:baseline;font-size:.9rem}
+.ronda b{min-width:5.6em;font:700 .84rem Sora,sans-serif}
+.ronda .vai b{color:#22a35a}.ronda .para b{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">📚 Acervo de la Reforma</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">4 garantías</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Acervo da Reforma</span> <span class="esp">El texto oficial de la Reforma Tributaria para tu IA</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">¿Tu IA cita la ley actual</span> <span class="l">o la que memorizó?</span> <span class="l"><em>El acervo da el artículo.</em></span></span>
+</h1>
+<p class="lead">Las reglas de la reforma siguen cambiando. El reglamento del IBS, el nuevo impuesto de los estados y municipios, cambió el 2 de diciembre de 2026. El acervo le da a tu IA el texto oficial, limpio y organizado por secciones. La IA busca, te responde con la norma y el artículo, y puedes comprobarlo en la fuente.</p>
+</div>
+<figure class="f2"><img alt="Banner de Acervo da Reforma: un libro de leyes abierto con una cinta amarilla que marca la página" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copia la instrucción y empieza</a>
+<a class="btn ghost" href="https://github.com/inematds/acervo-reforma/blob/main/normas/README.md">Ver los textos</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y de acceso abierto. Sin programar: pega una instrucción en Claude Code o Codex. <a href="#no-chat">¿Solo usas el chat? También funciona.</a></span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>120 archivos cotejados letra por letra con los originales del Planalto y del Comitê Gestor do IBS.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Acervo no oficial. Verifica el texto en el Diário Oficial.</strong> No constituye un dictamen jurídico ni contable.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Un libro de leyes abierto junto a una computadora portátil, con una mano que señala un párrafo" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Si preguntas sobre la reforma, quieres que te respondan con el artículo vigente hoy y no con lo que recuerda la IA.</strong> El acervo gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>el texto: la enmienda, las dos leyes y los dos reglamentos del IBS y la CBS, con sus cambios;</li>
+<li>la búsqueda: tu IA encuentra el artículo por tema o por número y cita la fuente;</li>
+<li>la verificación: un programa compara cada letra con el original y bloquea lo que no coincide.</li>
+</ul>
+<p class="mut">El IBS es el impuesto de los estados y municipios. La CBS es la contribución del gobierno federal. Ambos sustituyen poco a poco al ICMS, al ISS, al PIS y a la Cofins.</p>
+<h2 style="margin-top:44px">Por qué la IA puede responder con una versión anterior de la ley</h2>
+<p class="sub">Una IA se entrena con información hasta cierta fecha. Si la ley cambia después, solo se entera si alguien le muestra los cambios. La ley complementaria 227, de enero de 2026, ya modificó o añadió cientos de pasajes a la ley complementaria 214, que es la principal de la reforma.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como guiarte por la lista de precios que memorizaste el año pasado. Algunos precios siguen vigentes y por eso es fácil confundirse. El acervo es la lista de precios de hoy, sobre el mostrador.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Contador en su oficina, con carpetas al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-contador.jpg" width="760"/>
+<h3>Respondes dudas de clientes</h3>
+<p>Un cliente te pregunta por la factura, el crédito o el plazo. Quieres un borrador de la respuesta con el artículo al lado para revisarlo antes de enviarlo.</p>
+<p class="usa">Usa la búsqueda por tema</p></article>
+<article class="pub"><img alt="Dueña de una tienda detrás del mostrador" class="quem-img" height="507" loading="lazy" src="../assets/quem-dono.jpg" width="760"/>
+<h3>Tienes una empresa y quieres entender la regla</h3>
+<p>Antes de reunirte con el equipo de contabilidad, quieres saber qué dice la ley sobre tu caso. Buscas una explicación sencilla con el fragmento original.</p>
+<p class="usa">Usa la instrucción ya preparada</p></article>
+<article class="pub"><img alt="Desarrollador en una oficina en casa" class="quem-img" height="507" loading="lazy" src="../assets/quem-sistema.jpg" width="760"/>
+<h3>Estás a cargo de un sistema que emite facturas</h3>
+<p>La regla se traduce en campos, cálculos y plazos. Quieres que la IA que te ayuda con el sistema consulte el texto de la norma en vez de hacer suposiciones.</p>
+<p class="usa">Usa los archivos del proyecto</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Del texto oficial a la respuesta: fuente oficial, texto dividido por títulos y revisado letra por letra, contenido derogado marcado, respuesta con el artículo y revisión diaria" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del texto oficial a la respuesta en 4 pasos</h2>
+<p class="sub">Los dos primeros pasos ya están listos cuando llegas. Solo tienes que hacer el tercero.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>El texto viene de la fuente oficial</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Descarga las normas de los sitios del Planalto y del Comité Gestor del IBS. Divide las más largas por títulos y les agrega un índice.</p></div>
+<p class="porque"><span>Por qué</span> La página de la ley 214 es enorme. Al dividirla, la IA solo lee la parte que necesita.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Otro programa revisa la copia</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Lee el original con otro método y compara las letras, el orden de los artículos, las tablas y el texto tachado. Si algo no coincide, no publica la copia.</p></div>
+<p class="porque"><span>Por qué</span> Una copia a la que le falta un artículo es peor que no tener copia.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Preguntas con tus propias palabras</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>"¿Soy abogado, tengo un descuento en el IBS?" o "¿En cuántos días me hacen el reembolso?". No necesitas saber el número del artículo.</p></div>
+<p class="porque"><span>Por qué</span> Cuando tienes una duda, rara vez sabes en qué ley está la respuesta.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA busca y muestra el artículo</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Busca en el acervo, responde con palabras sencillas y te da la norma, el artículo, el fragmento y el enlace a la fuente oficial.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Abre el enlace, busca el número del artículo en la página (Ctrl+F), revisa el fragmento y decide.</p></div>
+<p class="porque"><span>Por qué</span> Con el número del artículo puedes encontrarlo y revisarlo. Sin ese número, solo te queda confiar en la respuesta.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 4 garantías</p>
+<h2>Lo que el acervo garantiza sobre el texto</h2>
+<p class="sub">Cada animación usa datos del propio acervo, recopilados el 17 de diciembre de 2026.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="7"><div class="ctl"><span>Las normas y sus archivos</span><button data-btn="" type="button">Pausar</button></div>
+<ul class="estante">
+<li data-at="1"><b>Enmienda 132</b><i style="--w:4%"></i><span>1</span></li>
+<li data-at="2"><b>Ley 214</b><i style="--w:100%"></i><span>43</span></li>
+<li data-at="3"><b>Ley 227</b><i style="--w:21%"></i><span>9</span></li>
+<li data-at="4"><b>Reglamento de la CBS</b><i style="--w:77%"></i><span>33</span></li>
+<li data-at="5"><b>Reglamento del IBS</b><i style="--w:75%"></i><span>32</span></li>
+<li data-at="6"><b>Resoluciones 13 y 23</b><i style="--w:5%"></i><span>2</span></li>
+</ul><p class="soma" data-at="7">120 archivos, cada uno con fuente y fecha</p></div>
+<div class="jl-txt">
+<p class="num">Garantía 1</p>
+<h3>El texto viene de la fuente oficial</h3>
+<p class="bom">Solo Planalto y el Comitê Gestor do IBS. Sin blogs ni resúmenes.</p>
+<p>Cada archivo empieza con la norma, el enlace a la fuente, la fecha de recopilación y un aviso de que la copia no es oficial. También incluye los anexos y las tablas, como la lista de la canasta básica.</p>
+<p class="analogia">Como en el día a día: una receta con el nombre del médico y la fecha. Sin esos datos, es solo un papel.</p>
+<ul class="chips"><li>enmienda, leyes y reglamentos</li><li>dividido por títulos</li><li>tablas y anexos</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Original y copia</span><button data-btn="" type="button">Pausar</button></div>
+<div class="compara">
+<p class="lbl">Original</p><p class="tira"><span data-at="1">reducción del</span> <span data-at="2">60%</span> <span data-at="3">en las tasas</span></p>
+<p class="lbl">Copia correcta</p><p class="tira ok"><span data-at="1">reducción del</span> <span data-at="2">60%</span> <span data-at="3">en las tasas</span><em data-at="4">coincide</em></p>
+<p class="lbl">Copia con un error intencional</p><p class="tira no"><span data-at="1">reducción del</span> <span data-at="5" class="erro">70%</span> <span data-at="3">en las tasas</span><em data-at="6">rechazada</em></p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Garantía 2</p>
+<h3>Se verificó letra por letra</h3>
+<p class="bom">Todos los artículos aparecen una sola vez y en el orden original.</p>
+<p>El programa compara 2,79 millones de letras con el original. En las pruebas, introdujimos errores a propósito. Quitamos un artículo, repetimos otro, cambiamos una palabra y borramos una tabla. El programa rechazó todas las copias con errores.</p>
+<p class="analogia">Como en el día a día: dos personas cuentan el dinero de la caja por separado. Si las cuentas no cuadran, la caja no se cierra.</p>
+<ul class="chips"><li>2.040 artículos en orden</li><li>dos lectores distintos</li><li>se bloquea la publicación si hay errores</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Auto para personas con discapacidad</span><button data-btn="" type="button">Pausar</button></div>
+<div class="troca">
+<div class="velho" data-at="1"><small>Ley 214 en 2025</small><b>R$ 70 mil</b><i data-at="2"></i></div>
+<p class="selo" data-at="3">redacción anterior, sin vigencia</p>
+<div class="novo" data-at="4"><small>Redacción de la Ley 227 de 2026</small><b>R$ 100 mil</b></div>
+<p class="soma" data-at="5">artículo 149, § 2º: tope del beneficio</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Garantía 3</p>
+<h3>El texto sin vigencia está marcado</h3>
+<p class="bom">El texto tachado en el original siempre se identifica como texto sin vigencia.</p>
+<p>La búsqueda solo muestra la redacción anterior si la pides. El reglamento del IBS aún no tiene una versión oficial que reúna los cambios. Cada uno de los 72 artículos modificados tiene un aviso y un enlace a la nueva redacción.</p>
+<p class="analogia">Como en el día a día: la etiqueta con el precio anterior está tachada y la nueva está al lado. Ves las dos y sabes cuánto pagar.</p>
+<ul class="chips"><li>redacción anterior y nueva, lado a lado</li><li>quién hizo el cambio y cuándo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Todas las mañanas</span><button data-btn="" type="button">Pausar</button></div>
+<ol class="ronda">
+<li data-at="1"><b>6h40</b><span>consulta la fuente oficial</span></li>
+<li data-at="2"><b>¿sigue igual?</b><span>conserva la copia actual</span></li>
+<li data-at="3"><b>¿cambió?</b><span>prepara una copia nueva por separado</span></li>
+<li data-at="4"><b>verifica</b><span>letra por letra</span></li>
+<li data-at="5" class="vai"><b>coincide</b><span>publica y registra los cambios</span></li>
+<li data-at="6" class="para"><b>no coincide</b><span>conserva la copia anterior</span></li>
+</ol></div>
+<div class="jl-txt">
+<p class="num">Garantía 4</p>
+<h3>La fuente se revisa todos los días</h3>
+<p class="bom">Si la ley cambia en el sitio oficial, el acervo muestra qué cambió.</p>
+<p>Un programa consulta las fuentes por la mañana. Si el texto cambió y la copia nueva pasa la verificación, se publica junto con el registro de cambios. Si el Comitê Gestor publica un nuevo acto sobre el reglamento, se genera una alerta para incorporarlo.</p>
+<p class="analogia">Como en el día a día: el portero hace su ronda cada mañana y solo anota algo en el libro si hubo un cambio.</p>
+<ul class="chips"><li>historial público</li><li>fecha en cada archivo</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Fuente oficial</th><th>Verificación</th><th>Avisos de vigencia</th><th>Revisión diaria</th></tr></thead>
+<tbody>
+<tr><th>Evita</th><td>una respuesta sacada de un blog</td><td>que falte un artículo en la copia</td><td>citar una regla que ya no está vigente</td><td>usar una copia anterior sin saberlo</td></tr>
+<tr><th>Qué ves</th><td>enlace y fecha en el archivo</td><td>informe por norma</td><td>aviso en el propio fragmento</td><td>historial de cambios</td></tr>
+<tr><th>Qué queda por revisar</th><td>errores en la propia fuente</td><td>interpretación de la ley</td><td>fecha de entrada en vigor de cada regla</td><td>actos publicados hoy por la tarde</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Dos preguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Mi IA no conoce ya la ley?</h3>
+<p class="sub">Depende de la IA y de la pregunta. En la prueba, la más potente conocía buena parte del texto que seguía igual y reconoció cuándo no sabía la respuesta. La más pequeña apenas conocía el texto.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Dos pilas de papel: una antigua con líneas tachadas y otra nueva con cinta amarilla" height="507" loading="lazy" src="../assets/q-antigo.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Qué le faltó saber</h3>
+<p>Sin el acervo, la IA más potente no supo responder 4 de las 15 preguntas. Una era sobre la multa por no registrarse y las otras tres eran sobre reglas del reglamento del IBS que se incorporaron después. Con el acervo, respondió las 15.</p>
+<p class="medido">En la prueba, le pedimos que dijera «no sé» en vez de adivinar. En el uso diario, poca gente se lo pide.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> un buen empleado dice «voy a consultar el manual». El acervo es el manual. Sin él, lo mejor que puedes oír es «no sé».</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Puedo usar la respuesta tal cual?</h3>
+<p class="sub">Úsala como borrador. El acervo garantiza que el texto coincide con el de la fuente en la fecha en que se recopiló. No garantiza que la IA haya entendido tu caso.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Una mano sostiene una lupa para comparar dos hojas impresas" height="507" loading="lazy" src="../assets/q-confere.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Revisa tres cosas</h3>
+<ul class="lista sim">
+<li><div><strong>El fragmento</strong><span>abre el enlace de la fuente y lee el artículo citado.</span></div></li>
+<li><div><strong>La fecha</strong><span>muchas reglas entran en vigor en 2027, 2029 o 2033.</span></div></li>
+<li><div><strong>Tu caso</strong><span>consulta con tu contador o abogado antes de tomar una decisión que afecte tus impuestos.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el GPS muestra la calle correcta en el mapa, pero quien ve el letrero de obras eres tú.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el acervo</h2>
+<p class="sub"><strong>¿Solo quieres leer?</strong> Puedes abrir los textos en el navegador, incluso en el celular: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/README.md" target="_blank" rel="noopener">ver las normas</a>.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una IA que lea archivos de tu computadora.</strong><span>Puedes usar Claude Code o Codex con la suscripción que ya tengas. El acervo no tiene costo adicional.</span></div></li>
+<li><div><strong>Una computadora con Python.</strong><span>Es el lenguaje que usa el buscador. Ya viene en Linux. En Windows y Mac, tu IA te ayuda a instalarlo si le das permiso. Probado en Linux el 17 de diciembre de 2026.</span></div></li>
+<li><div><strong>O solo un chat que permita adjuntar archivos.</strong><span>Descarga el archivo del tema y adjúntalo en el chat. Lleva un poco más de trabajo, pero funciona sin instalar nada.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El acervo no promete</h3>
+<ul class="lista">
+<li><div><strong>Ser un documento oficial.</strong><span>Lo que vale es lo publicado en el Diário Oficial. La copia sirve para leer y buscar.</span></div></li>
+<li><div><strong>Abarcar toda la legislación.</strong><span>Por ahora quedan fuera las notas técnicas de la factura fiscal, las leyes estatales y municipales, Simples, PIS y Cofins.</span></div></li>
+<li><div><strong>Darte asesoría.</strong><span>El acervo te muestra la ley. Para saber qué hacer en tu caso, consulta con tu contador o abogado.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> o <a href="https://openai.com/codex" target="_blank" rel="noopener">Codex</a> y elige una carpeta de tu computadora. Son programas de Anthropic (Claude) y OpenAI (ChatGPT) que permiten a la IA leer y guardar archivos.</p></li>
+<li><p>Pega la instrucción. La IA te explica qué va a descargar y espera tu autorización.</p></li>
+<li><p>Haz tu pregunta y verifica el artículo en el enlace que te dé la IA.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Este texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el README y el AGENTS.md del repositorio https://github.com/inematds/acervo-reforma. Explícame en palabras sencillas qué contiene y qué queda fuera. Espera mi autorización antes de instalar o cambiar nada. Cuando te autorice, descarga la colección en una de mis carpetas y prueba la búsqueda con esta pregunta: "¿Los abogados tienen una tasa reducida del IBS?". Después, cada vez que te pregunte sobre la reforma tributaria, busca en la colección antes de responder y sigue las reglas de AGENTS.md. Dame la respuesta en palabras sencillas, la norma y el artículo, el fragmento exacto, desde cuándo se aplica la regla y el enlace a la fuente oficial. Si no encuentras la respuesta en la colección, dímelo. No respondas de memoria.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Quieres usarlo sin instalar nada?</h3><p class="mut">Puedes hacerlo en el chat que ya usas. <a href="#no-chat">Mira cómo hacerlo más abajo</a>.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador. Tu IA copia la carpeta. El repositorio está en <a href="https://github.com/inematds/acervo-reforma" target="_blank" rel="noopener">github.com/inematds/acervo-reforma</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/acervo-reforma/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el proyecto desde cero, consulta el <a href="https://github.com/inematds/acervo-reforma/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual de implementación</a>.</p></div>
+</div>
+<div id="no-chat" style="margin-top:34px;scroll-margin-top:80px">
+<h3>¿Solo usas el chat? Sigue estos pasos</h3>
+<ol class="tres">
+<li><p>Abre el archivo del tema que te interesa en la ley 214, la principal:</p></li>
+</ol>
+<ul class="tres-j">
+<li><p>crédito, factura, pago y reembolso: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/01-livro-i-titulo-i.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>canasta básica y devolución para familias de bajos ingresos: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/03-livro-i-titulo-iii.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>tasas reducidas para salud, educación, abogados y contadores: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/04-livro-i-titulo-iv.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>inmuebles, restaurantes, hoteles, combustibles y bancos: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/05-livro-i-titulo-v.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>qué cambia de 2026 a 2033: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/08-livro-i-titulo-viii.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>Impuesto Selectivo: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/lc-214/10-livro-ii-titulo-ii.md" target="_blank" rel="noopener">abrir el archivo</a></p></li>
+<li><p>otro tema u otra norma: <a href="https://github.com/inematds/acervo-reforma/blob/main/normas/README.md" target="_blank" rel="noopener">ver la lista completa</a></p></li>
+</ul>
+<ol class="tres" start="2" style="counter-reset:c 1">
+<li><p>Arriba a la derecha, haz clic en la flecha hacia abajo ("Download raw file"). El archivo se descarga en tu computadora.</p></li>
+<li><p>Adjunta el archivo en el chat, pega esta instrucción y reemplaza el texto entre corchetes por tu pregunta.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Instrucción para usar con el archivo adjunto en el chat.</p>
+<button class="btn" type="button" data-ok="Copiado" onclick="var b=this,p=document.getElementById('pedidoChat'),o=b.textContent;function f(){b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},2000)}function m(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}if(navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(f,m);else m()">Copiar la instrucción</button>
+</div>
+<pre id="pedidoChat">Responde solo con base en el archivo adjunto, que contiene el texto de la ley. Mi pregunta: [escribe aquí]. Dame la respuesta en palabras sencillas, la norma y el artículo, el fragmento exacto y el enlace a la fuente que aparece al principio del archivo. Lo que esté marcado como [REDACCIÓN ANTERIOR, NO VIGENTE] ya no se aplica. Si la respuesta no está en el archivo, dímelo. No respondas de memoria.</pre>
+</div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Las mismas 15 preguntas, con y sin el acervo</h2>
+<p class="sub">Cada IA respondió dos veces a cada pregunta. Fueron 30 respuestas en cada caso, el 17 de diciembre de 2026. Se dio por correcta cada respuesta que coincidía con la cifra de la ley.</p>
+<div class="numeros">
+<div class="numero"><b>22 → 30</b><span>respuestas correctas de 30 con Claude Sonnet 5.5, sin y con el acervo. Sin el acervo, las otras 8 fueron «no sé». No hubo errores.</span></div>
+<div class="numero"><b>7 → 29</b><span>con Claude Haiku 5.5, un modelo más pequeño. Sin el acervo, dio 21 respuestas de «no sé» y 2 incorrectas. Con el acervo, dio 1 incorrecta.</span></div>
+<div class="numero"><b>0 → 27</b><span>respuestas de Haiku 5.5 que citaron el artículo correcto. Las otras 3 no lo citaron, incluso con el acervo. Por eso, verifica siempre.</span></div>
+<div class="numero"><b>7 de 7</b><span>normas coincidieron con el original en dos verificaciones seguidas. Se compararon 2,79 millones de letras.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Hicimos una prueba pequeña con preguntas de respuesta corta. Seis de las 15 tratan sobre reglas que se crearon o cambiaron en 2026. Las preguntas, la clave y todas las respuestas están en la <a href="https://github.com/inematds/acervo-reforma/tree/main/testes" target="_blank" rel="noopener">carpeta de pruebas</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pega la instrucción y conversa con la IA. Si prefieres, puedes leer los textos en el navegador.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El acervo es gratuito y de acceso abierto. La IA funciona con la suscripción que ya usas.</p></details>
+<details><summary>¿Qué normas incluye?</summary><p>Incluye la Enmienda Constitucional 132, de 2023, y las leyes complementarias 214, de 2025, y 227, de 2026. También incluye el Decreto 12.955, de 2026, que reglamenta la CBS, y la Resolución 6 del Comité Gestor, que reglamenta el IBS. Las resoluciones 13 y 23 modificaron ese reglamento y también están en el acervo.</p></details>
+<details><summary>¿Sirve para el Simples Nacional?</summary><p>En parte. El acervo incluye lo que dice la ley 214 sobre el Simples Nacional. La ley 123, que regula ese régimen, aún no está incluida.</p></details>
+<details><summary>¿Cómo sé si está actualizado?</summary><p>Cada archivo indica cuándo se recopiló. El historial del repositorio muestra qué cambió y cuándo. Antes de tomar una decisión, consulta siempre el Diario Oficial.</p></details>
+<details><summary>¿Funciona con otra IA?</summary><p>Cualquier IA que pueda leer archivos de texto puede usar el acervo. Solo lo probamos con modelos de Claude.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>La última vez que tuviste una duda sobre la reforma, ¿tu IA te mostró el artículo?</h2>
+<p>El Acervo de la Reforma es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/acervo-reforma/blob/main/normas/README.md" target="_blank" rel="noopener">Ver los textos</a> <span>·</span> <a href="https://github.com/inematds/acervo-reforma/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> <span>·</span> <a href="https://github.com/inematds/acervo-reforma" target="_blank" rel="noopener">El acervo en GitHub</a></p>
+<p class="tresv"><span>Este acervo no es oficial. Consulta el Diario Oficial.</span></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Acervo de la Reforma · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/acervo-reforma" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='acervo-reforma-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

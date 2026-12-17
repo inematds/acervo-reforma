@@ -23,9 +23,9 @@ flowchart LR
 | Linux com Python 3.12 e git | rodar os programas | grátis |
 | `pdftotext` (pacote `poppler-utils`) | segundo leitor dos PDFs | grátis |
 | Claude Code ou Codex | construir e, depois, perguntar | a assinatura que você já tem |
-| Uns 50 MB livres, fora o Python | fontes e textos | — |
+| Uns 50 MB livres, fora as bibliotecas | fontes e textos | — |
 
-Testado em Ubuntu, com Python 3.12.3. Não foi testado em Windows nem em Mac. A busca usa só a biblioteca padrão do Python; as bibliotecas extras são do coletor.
+No Ubuntu, instale o que faltar com `sudo apt install git poppler-utils python3-venv` e confira com `pdftotext -v`. Testado em Ubuntu, com Python 3.12.3. Não foi testado em Windows nem em Mac. A busca usa só a biblioteca padrão do Python; as bibliotecas extras são do coletor.
 
 ## 3. A árvore final
 
@@ -48,7 +48,12 @@ acervo-reforma/
 
 ## 4. Passo a passo
 
-Há dois caminhos. **Usar o que está pronto:** passos 1, 3, 4, 6 e 7. **Construir você mesmo, ou para outra lei:** todos, com os pedidos 🤖.
+Há dois caminhos:
+
+- **Usar o que está pronto:** clone o repositório e rode os comandos dos passos 1, 3, 4, 6 e 7. Pule os pedidos 🤖.
+- **Construir você mesmo, ou para outra lei:** comece da pasta vazia e faça todos os passos. Em cada um, cole o pedido 🤖 no Claude Code ou no Codex, aberto nessa pasta. Se um programa sair diferente do esperado, compare com o do repositório: cada passo tem o link.
+
+Três palavras que voltam sempre: **hash** é uma impressão digital do arquivo, que muda se uma letra mudar; **manifesto** (`normas/manifesto.json`) é a lista com a data e o hash de cada fonte; **página vigiada** é a do Comitê Gestor, onde a rotina procura ato novo.
 
 ### Passo 1 · Preparar a pasta
 
@@ -59,12 +64,13 @@ git clone https://github.com/inematds/acervo-reforma && cd acervo-reforma
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Se for construir do zero, crie uma pasta vazia, rode `git init` e grave este `requirements.txt` antes da segunda linha:
+Se for construir do zero, no lugar da primeira linha faça isto, e depois rode a segunda:
 
-```text
-beautifulsoup4==4.15.0
-lxml==6.2.1
-pdfplumber==0.11.11
+```bash
+mkdir acervo-reforma && cd acervo-reforma && git init -b main
+mkdir acervo testes systemd
+printf 'beautifulsoup4==4.15.0\nlxml==6.2.1\npdfplumber==0.11.11\n' > requirements.txt
+printf '.venv/\n__pycache__/\nfontes/\n' > .gitignore
 ```
 
 **Confira:** `.venv/bin/python -c "import bs4, lxml, pdfplumber; print('ok')"` → `ok`
@@ -82,7 +88,13 @@ Cada norma é uma entrada em `normas.json`:
  "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "inicio": "LEI COMPLEMENTAR Nº 214"}
 ```
 
-`tipo` é `html` (Planalto) ou `pdf` (Comitê Gestor do IBS). `inicio` é a primeira linha da norma: tudo antes dela, como o menu do site, fica de fora. O arquivo completo, com a página vigiada, está em [normas.json](normas.json).
+`tipo` é `html` (Planalto) ou `pdf` (Comitê Gestor do IBS). `inicio` é a primeira linha da norma: tudo antes dela, como o menu do site, fica de fora. Campos opcionais:
+
+- `pagina_inicial`: em que página do PDF a norma começa (o do regulamento do IBS abre com o sumário);
+- `alterada_por`: os `id` das normas que mudaram esta, quando não há versão oficial com as mudanças juntas;
+- `vigiar` e `ignorar`, no fim do arquivo: a página onde a rotina procura ato novo, e os arquivos dela que não interessam.
+
+Copie o [normas.json](normas.json) do repositório para a sua pasta e, se for outra lei, troque as entradas.
 
 **Confira:** `python3 -c "import json; print(len(json.load(open('normas.json'))['normas']))"` → `7`
 
@@ -93,12 +105,14 @@ Cada norma é uma entrada em `normas.json`:
 🤖 O pedido, se for construir:
 
 ```text
-Escreva acervo/coletar.py. Ele lê normas.json, baixa cada norma SÓ do endereço oficial que está lá, guarda a cópia crua em fontes/ e grava o texto em Markdown em normas/<id>/, um arquivo por título ou livro nas leis grandes, com INDICE.md. Cada arquivo abre com: norma, parte, artigos, fonte, data da coleta, forma, hash da fonte e o aviso de que não é oficial. Cada artigo da norma vira um título "#### Art. N". Artigo de outra lei citado entre aspas não é artigo da norma: marque a linha com ">". Texto riscado na fonte tem de sair riscado e com a marca [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Preserve tabelas e anexos. Identifique-se de forma genérica, espere 1 segundo entre os pedidos e pare se o site recusar; não contorne bloqueio.
+Escreva acervo/comum.py e acervo/coletar.py. O comum.py guarda só o que os programas compartilham: os caminhos (normas/, fontes/, manifesto), o texto do aviso de que a cópia não é oficial, as marcas de texto riscado e a leitura do normas.json. O coletar.py lê normas.json, baixa cada norma SÓ do endereço oficial que está lá, guarda a cópia crua em fontes/ e grava o texto em Markdown em normas/<id>/, um arquivo por título ou livro nas leis grandes, com INDICE.md. Cada arquivo abre com: norma, parte, artigos, fonte, data da coleta, forma, hash da fonte e o aviso de que não é oficial. Cada artigo da norma vira um título "#### Art. N". Artigo de outra lei citado entre aspas não é artigo da norma: marque a linha com ">". Texto riscado na fonte tem de sair riscado e com a marca [REDAÇÃO ANTERIOR, NÃO VIGENTE]. Preserve tabelas e anexos. No PDF, comece na pagina_inicial. Norma com alterada_por: em cada artigo alterado, ponha uma linha "> ⚠️" que diz quem alterou e aponta o arquivo com a redação nova; não junte os textos por conta própria. Grave normas/manifesto.json com url, hash, data, último artigo e número de arquivos por norma; a data só muda se o hash mudar, e o código que o Planalto troca a cada visita sai antes do hash. Opções: --sem-baixar, --so <id> e --saida <pasta>. No fim, imprima uma linha por norma, neste formato: "lc-214  43 arquivos  até o art. 544". Identifique-se de forma genérica, espere 1 segundo entre os pedidos e pare se o site recusar; não contorne bloqueio.
 ```
 
 ```bash
 .venv/bin/python acervo/coletar.py
 ```
+
+Leva de 2 a 3 minutos. Faça antes do passo 4: a pasta `fontes/` não vem no clone, e sem ela o conferidor reprova tudo.
 
 **Confira:** a saída tem uma linha por norma, entre elas `lc-214  43 arquivos  até o art. 544`.
 
@@ -111,7 +125,7 @@ Quem montou a cópia não pode ser quem a confere: se os dois usam o mesmo leito
 🤖 O pedido:
 
 ```text
-Escreva acervo/conferir.py. Ele compara normas/ com fontes/ lendo o original por OUTRO caminho: html.parser da biblioteca padrão no HTML e pdftotext no PDF. Não importe nada do coletor. Reprove se: alguma letra sumiu, sobrou ou trocou de lugar; os artigos não vão de 1 ao último, na ordem, sem falta nem repetição; um trecho riscado no original não está marcado, ou o contrário; o número de tabelas mudou; falta campo no cabeçalho ou o hash não bate. Diga em uma linha por item o que conferiu. Saia com 0 só se tudo passar. Depois escreva testes que estragam a cópia de propósito (tirar um artigo, repetir outro, trocar uma palavra, tirar a marca do revogado, sumir com uma tabela) e mostre que cada um é reprovado, e que a cópia certa escrita com espaços diferentes passa.
+Escreva acervo/conferir.py. Ele compara normas/ com fontes/ lendo o original por OUTRO caminho: html.parser da biblioteca padrão no HTML e pdftotext no PDF. Do projeto, importe só o comum.py, nada do coletor. Reprove se: alguma letra sumiu, sobrou ou trocou de lugar; os artigos não vão de 1 ao último, na ordem, sem falta nem repetição; um trecho riscado no original não está marcado, ou o contrário; o número de tabelas mudou; falta campo no cabeçalho ou o hash não bate. Diga em uma linha por item o que conferiu. Termine com a linha "TODAS CONFEREM" e saída 0 só se tudo passar; senão, diga quantas normas foram reprovadas e saia com 1. Aceite --acervo <pasta>. Depois escreva testes/test_acervo.py, com unittest, que estragam a cópia de propósito (tirar um artigo, repetir outro, trocar uma palavra, tirar a marca do revogado, sumir com uma tabela) e mostre que cada um é reprovado, e que a cópia certa escrita com espaços diferentes passa.
 ```
 
 ```bash
@@ -121,11 +135,17 @@ Escreva acervo/conferir.py. Ele compara normas/ com fontes/ lendo o original por
 
 **Confira:** a última linha do primeiro é `TODAS CONFEREM`; a do segundo é `OK`.
 
+Construindo do zero, grave agora o primeiro commit. A rotina diária e a medição dependem dele:
+
+```bash
+git add -A && git commit -m "acervo: primeira coleta conferida"
+```
+
 ### Passo 5 · Ensinar a IA a responder
 
 **Quem faz:** 🧠 você escreve, 🤖 a IA segue
 
-O arquivo [AGENTS.md](AGENTS.md) traz as regras. O Codex lê esse nome; o Claude Code lê `CLAUDE.md`, que é um atalho para ele (`ln -s AGENTS.md CLAUDE.md`). As que mais importam: procurar antes de responder, citar norma e artigo, não usar o que está riscado, conferir desde quando vale e dizer "não achei" quando não achar.
+O arquivo [AGENTS.md](AGENTS.md) traz as regras. Copie para a sua pasta e ajuste a lista de normas. O Codex lê esse nome; o Claude Code lê `CLAUDE.md`, que é um atalho para ele (`ln -s AGENTS.md CLAUDE.md`). As que mais importam: procurar antes de responder, citar norma e artigo, não usar o que está riscado, conferir desde quando vale e dizer "não achei" quando não achar.
 
 **Confira:** `readlink CLAUDE.md` → `AGENTS.md`
 
@@ -133,12 +153,20 @@ O arquivo [AGENTS.md](AGENTS.md) traz as regras. O Codex lê esse nome; o Claude
 
 **Quem faz:** 🤖 a sua IA, com `acervo/buscar.py` ([no repositório](acervo/buscar.py))
 
+🤖 O pedido:
+
+```text
+Escreva acervo/buscar.py só com a biblioteca padrão do Python. Ele lê os arquivos de normas/ e mostra artigos inteiros, cada um com a norma, o número do artigo, o arquivo e o link da fonte. Por assunto: aceita uma frase, ignora acento e palavras vazias, e ordena pelos artigos que têm mais das palavras, com peso maior para as raras. Por artigo: --artigo 127 --norma lc-214; se o artigo foi alterado por outra norma do acervo, mostra também a redação nova. Esconde a redação marcada como não vigente, a não ser com --com-anterior. Opções: -n (quantos resultados, padrão 4) e --limite (letras por resultado). Artigo que não existe: diga isso e saia com 1. Nada encontrado: diga isso. Acrescente testes desses casos em testes/test_acervo.py.
+```
+
 ```bash
 python3 acervo/buscar.py "advogado tem redução de alíquota do IBS?" --limite 600
 python3 acervo/buscar.py --artigo 127 --norma lc-214
 ```
 
-**Confira:** a primeira traz `Art. 127` da LC 214; a segunda mostra esse artigo inteiro, com o link da fonte.
+**Confira:** a primeira traz o `Art. 202` do regulamento do IBS e, em seguida, o `Art. 127` da LC 214; a segunda mostra esse artigo inteiro, com o link da fonte.
+
+A busca é por palavras, não por sentido: "desconto" não acha "redução de alíquota". Quem traduz a sua fala para os termos da lei é a IA, pela regra 1 do `AGENTS.md`. Buscando à mão, tente o termo da lei, e use `--norma lc-214` para ver só a lei ou `-n 8` para ver mais resultados.
 
 Agora abra o Claude Code ou o Codex nesta pasta e pergunte do seu jeito.
 
@@ -146,17 +174,40 @@ Agora abra o Claude Code ou o Codex nesta pasta e pergunte do seu jeito.
 
 **Quem faz:** 🤖 `claude -p`, pela assinatura
 
-Escreva as perguntas e o gabarito **antes** de medir, com o artigo que sustenta cada resposta. As nossas estão em [testes/perguntas.json](testes/perguntas.json).
+Escreva as perguntas e o gabarito **antes** de medir, com o artigo que sustenta cada resposta. As nossas estão em [testes/perguntas.json](testes/perguntas.json): copie o formato.
 
-```bash
-.venv/bin/python testes/medir.py --modelo claude-sonnet-5-5 --vezes 2
+🤖 O pedido:
+
+```text
+Escreva testes/medir.py. Ele lê testes/perguntas.json e faz cada pergunta ao `claude -p` dos dois lados: sem o acervo (pasta vazia, sem ferramentas) e com o acervo (cópia do último commit, sem a pasta testes/, só com a busca e a leitura de arquivos). A pergunta e o formato pedido são iguais nos dois lados, e o pedido manda dizer "não sei" em vez de chutar. Antes de perguntar, confira se o valor do gabarito está mesmo no artigo citado. Corrija por regra, sem outra IA: a resposta traz o valor? O artigo citado existe e contém esse valor? Conte certas, artigo certo, "não sei" e erradas. Opções: --modelo, --vezes e --saida.
 ```
 
-**Confira:** nasce um `testes/resultado-*.json` com acertos, artigo certo, "não sei" e erros, com e sem o acervo. Publique o número mesmo se a diferença for pequena.
+```bash
+.venv/bin/python testes/medir.py --modelo claude-sonnet-5-5 --vezes 2 --saida testes/meu-resultado.json
+```
+
+São 60 perguntas ao `claude -p` (15 × 2 lados × 2 vezes), que gastam a cota da sua assinatura.
+
+**Confira:** nasce o `testes/meu-resultado.json` com acertos, artigo certo, "não sei" e erros, com e sem o acervo. Os `testes/resultado-*.json` que vêm no repositório são as nossas medições. Publique o número mesmo se a diferença for pequena.
 
 ## 5. Agendamento e monitoramento
 
-Só ligue depois que os passos 3 e 4 passarem duas vezes seguidas. Para publicar sozinho, a pasta precisa de um repositório seu no `origin` e de um `git push` que funcione sem pedir senha.
+**Quem faz:** ⚙️ `acervo/atualizar.py` ([no repositório](acervo/atualizar.py)), chamado pelo timer
+
+🤖 O pedido:
+
+```text
+Escreva acervo/atualizar.py. Ele roda o coletor numa pasta temporária, passa o conferidor nela e só troca normas/ se tudo conferir; se a coleta falhar ou o conferidor reprovar, não toca em nada e sai com 1. Se normas/ ficou igual ao último commit, diga "Sem mudança na fonte." Se mudou, diga "MUDOU:" com a lista. --commit grava um commit só de normas/; --publicar também faz git push. Se a página vigiada do normas.json tiver um arquivo que o acervo não conhece, avise e saia com 2. Recuse --commit e --publicar se normas/ já tiver mudança sem commit. Teste os casos "sem mudança" e "reprovado" numa cópia. Depois escreva systemd/acervo-reforma.service (roda atualizar.py --publicar, com limite de tempo e de memória) e systemd/acervo-reforma.timer (todo dia, às 6h40).
+```
+
+Só ligue depois que os passos 3 e 4 passarem duas vezes seguidas, e teste antes **sem publicar nada**: `.venv/bin/python acervo/atualizar.py` → `Sem mudança na fonte.` (se a lei mudou, aparece `MUDOU:` com a lista).
+
+Para publicar sozinho, a pasta precisa apontar para um repositório seu, e o `git push` tem de funcionar sem pedir senha. Quem clonou o nosso troca o endereço:
+
+```bash
+git remote set-url origin git@github.com:<SUA_CONTA>/<SEU_REPO>.git   # pasta criada do zero: git remote add origin …
+git push -u origin main
+```
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -166,10 +217,8 @@ systemctl --user daemon-reload && systemctl --user enable --now acervo-reforma.t
 
 - **O caminho:** o serviço espera a pasta em `~/projetos/acervo-reforma`. Em outro lugar, troque no `.service`.
 - **Rodou?** `systemctl --user list-timers acervo-reforma.timer` e `journalctl --user -u acervo-reforma -n 40`.
-- **Saída:** 0 = nada mudou, ou mudança aceita; 1 = reprovado ou fonte fora do ar, e nada é trocado; 2 = a fonte publicou um ato que o acervo ainda não tem.
+- **Saída:** 0 = nada mudou, ou mudança aceita; 1 = reprovado ou fonte fora do ar, e nada é trocado, ou `PUSH FALHOU`, com a mudança já gravada na sua pasta e ainda não enviada; 2 = a fonte publicou um ato que o acervo ainda não tem.
 - **Parar:** `systemctl --user disable --now acervo-reforma.timer`.
-
-**Confira sem publicar nada:** `.venv/bin/python acervo/atualizar.py` → `Sem mudança na fonte.` (se a lei mudou, aparece `MUDOU:` com a lista).
 
 ## 6. Quando der errado
 

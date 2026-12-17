@@ -62,14 +62,14 @@ Leia com cuidado: é um teste pequeno, escrito por nós, com perguntas de respos
 | # | Passo | Comando | Quem faz |
 |---|---|---|---|
 | 1 | Escolher as normas e os endereços oficiais | editar `normas.json` | 🧠 sessão com o Nei |
-| 2 | Baixar da fonte oficial e montar os textos | `python acervo/coletar.py` | ⚙️ script |
-| 3 | Comparar com o original por outro leitor | `python acervo/conferir.py` → `TODAS CONFEREM` | ⚙️ script |
-| 4 | Testar o conferidor e o portão | `python -m unittest testes/test_acervo.py` → `OK` | ⚙️ script |
-| 5 | Revisitar a fonte todo dia e publicar só o aprovado | `python acervo/atualizar.py --publicar` | ⚙️ timer `acervo-reforma.timer`, 6h40 |
+| 2 | Baixar da fonte oficial e montar os textos | `.venv/bin/python acervo/coletar.py` | ⚙️ script |
+| 3 | Comparar com o original por outro leitor | `.venv/bin/python acervo/conferir.py` → `TODAS CONFEREM` | ⚙️ script |
+| 4 | Testar o conferidor e o portão | `.venv/bin/python -m unittest testes/test_acervo.py` → `OK` | ⚙️ script |
+| 5 | Revisitar a fonte todo dia e publicar só o aprovado | `.venv/bin/python acervo/atualizar.py --publicar` | ⚙️ timer `acervo-reforma.timer`, 6h40 |
 | 6 | Ato novo na fonte (saída 2 do passo 5) | incluir em `normas.json` e voltar ao passo 2 | 🧠 sessão com o Nei |
 | 7 | Responder perguntas com o artigo | `python3 acervo/buscar.py "assunto"` | 🤖 a sua IA, pelas regras do `AGENTS.md` |
-| 8 | Medir com e sem o acervo | `python testes/medir.py --modelo <modelo>` | 🤖 `claude -p` |
-| 9 | Atualizar guia e traduções | `novo-guia.py acervo-reforma --idiomas` | 🧠 sessão com o Nei + 🤖 `inema-traduz` |
+| 8 | Medir com e sem o acervo | `.venv/bin/python testes/medir.py --modelo <modelo>` | 🤖 `claude -p` |
+| 9 | Atualizar o guia e as traduções | ferramentas internas do INEMA, fora deste repositório; não fazem falta para usar o acervo | 🧠 sessão com o Nei + 🤖 tradutor |
 
 ## Instalação técnica
 
@@ -116,7 +116,7 @@ journalctl --user -u acervo-reforma -n 40      # ver a última rodada
 systemctl --user disable --now acervo-reforma.timer   # parar
 ```
 
-O serviço espera a pasta em `~/projetos/acervo-reforma`; em outro lugar, troque o caminho no `.service`. Saída 0 = nada mudou ou mudança aceita; 1 = reprovado ou fonte fora do ar, nada é trocado; 2 = a fonte publicou um ato que o acervo ainda não tem.
+O serviço espera a pasta em `~/projetos/acervo-reforma`; em outro lugar, troque o caminho no `.service`. Saída 0 = nada mudou ou mudança aceita; 1 = reprovado ou fonte fora do ar, nada é trocado (ou `PUSH FALHOU`: mudança gravada aqui e ainda não enviada); 2 = a fonte publicou um ato que o acervo ainda não tem.
 
 ### Arquivos
 
