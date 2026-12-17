@@ -5,7 +5,7 @@ Institui o Comitê Gestor do IBS, trata do processo administrativo e do ITCMD e 
 - Fonte: <https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm>
 - Forma: página do Planalto
 - Coletado em: 2026-12-17
-- SHA-256 da fonte: `f592e46edebdf7e6a14f1ce23fb96c2f0065d30062f061390c7633039cda51cc`
+- SHA-256 da fonte: `25cb77d5ef243b67c25c9e54d57791b9295ddf75c16877c46f06aa39d4937c77`
 - **Aviso:** Não oficial. Cópia de leitura do texto publicado na fonte indicada; confira no Diário Oficial antes de usar. Não é parecer jurídico nem contábil.
 
 | Arquivo | Conteúdo | Artigos |

@@ -5,7 +5,7 @@ artigos: "Art. 1º a Art. 23"
 fonte: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm
 coletado_em: 2026-12-17
 forma: "página do Planalto (texto da emenda)"
-sha256_fonte: 53d15ce32b3f441bfe796c4dfdb20dab4fa8ad63cab140f323eb6da029f9d482
+sha256_fonte: 25714a77f8bf52731668cd1cf49442ec24f7a60e6a88664c247216e0178e1f8f
 aviso: "Não oficial. Cópia de leitura do texto publicado na fonte indicada; confira no Diário Oficial antes de usar. Não é parecer jurídico nem contábil."
 ---
 

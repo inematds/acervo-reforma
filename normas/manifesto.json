@@ -2,7 +2,7 @@
   "ec-132": {
     "nome": "Emenda Constitucional nº 132, de 20 de dezembro de 2023",
     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
-    "sha256": "53d15ce32b3f441bfe796c4dfdb20dab4fa8ad63cab140f323eb6da029f9d482",
+    "sha256": "25714a77f8bf52731668cd1cf49442ec24f7a60e6a88664c247216e0178e1f8f",
     "coletado_em": "2026-12-17",
     "ultimo_artigo": 23,
     "arquivos": 1
@@ -10,7 +10,7 @@
   "lc-214": {
     "nome": "Lei Complementar nº 214, de 16 de janeiro de 2025",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
-    "sha256": "cb44e49209c27ede356ad7250a9ce7f344656442cad199f64e35d7122f789a02",
+    "sha256": "07a618f0f3d98f9bd1fc36b9f3f064c5633f667ecc470e7b9ad23a7859b08fad",
     "coletado_em": "2026-12-17",
     "ultimo_artigo": 544,
     "arquivos": 43
@@ -18,7 +18,7 @@
   "lc-227": {
     "nome": "Lei Complementar nº 227, de 13 de janeiro de 2026",
     "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
-    "sha256": "f592e46edebdf7e6a14f1ce23fb96c2f0065d30062f061390c7633039cda51cc",
+    "sha256": "25cb77d5ef243b67c25c9e54d57791b9295ddf75c16877c46f06aa39d4937c77",
     "coletado_em": "2026-12-17",
     "ultimo_artigo": 182,
     "arquivos": 9
@@ -26,7 +26,7 @@
   "decreto-12955": {
     "nome": "Decreto nº 12.955, de 29 de abril de 2026",
     "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm",
-    "sha256": "06cd3db75a38c1cca830daaf7011e64a248864c35990dd602443fb1b9c102906",
+    "sha256": "2773a64285b72a21e8ab6eae9248dc3c43b705dd8ad50a50580e600675373567",
     "coletado_em": "2026-12-17",
     "ultimo_artigo": 620,
     "arquivos": 33

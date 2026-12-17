@@ -5,7 +5,7 @@ Regulamenta a CBS.
 - Fonte: <https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm>
 - Forma: compilado pelo Planalto, com a redação anterior tachada
 - Coletado em: 2026-12-17
-- SHA-256 da fonte: `06cd3db75a38c1cca830daaf7011e64a248864c35990dd602443fb1b9c102906`
+- SHA-256 da fonte: `2773a64285b72a21e8ab6eae9248dc3c43b705dd8ad50a50580e600675373567`
 - **Aviso:** Não oficial. Cópia de leitura do texto publicado na fonte indicada; confira no Diário Oficial antes de usar. Não é parecer jurídico nem contábil.
 
 | Arquivo | Conteúdo | Artigos |

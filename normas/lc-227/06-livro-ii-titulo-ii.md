@@ -5,7 +5,7 @@ artigos: "Art. 160 a Art. 163"
 fonte: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm
 coletado_em: 2026-12-17
 forma: "página do Planalto"
-sha256_fonte: f592e46edebdf7e6a14f1ce23fb96c2f0065d30062f061390c7633039cda51cc
+sha256_fonte: 25cb77d5ef243b67c25c9e54d57791b9295ddf75c16877c46f06aa39d4937c77
 aviso: "Não oficial. Cópia de leitura do texto publicado na fonte indicada; confira no Diário Oficial antes de usar. Não é parecer jurídico nem contábil."
 ---
 

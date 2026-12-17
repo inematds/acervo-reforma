@@ -39,6 +39,9 @@ def baixar(n):
         raise RuntimeError(f"{n['id']}: veio pequeno demais ({len(dados)} bytes); a fonte pode estar fora do ar")
     if n["tipo"] == "pdf" and not dados.startswith(b"%PDF"):
         raise RuntimeError(f"{n['id']}: a fonte não devolveu um PDF")
+    if n["tipo"] == "html":
+        # o servidor do Planalto cola no fim um código de segurança que muda a cada visita; sem tirar, o hash mudaria sem a lei mudar
+        dados = re.sub(rb'<script id="f5_cspm">.*?</script>', b"", dados, flags=re.S)
     destino.write_bytes(dados)
     time.sleep(1)
 
