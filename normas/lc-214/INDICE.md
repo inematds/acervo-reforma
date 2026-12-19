@@ -4,8 +4,8 @@ Institui o IBS, a CBS e o Imposto Seletivo.
 
 - Fonte: <https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm>
 - Forma: compilado pelo Planalto, com a redação anterior tachada
-- Coletado em: 2026-12-17
-- SHA-256 da fonte: `07a618f0f3d98f9bd1fc36b9f3f064c5633f667ecc470e7b9ad23a7859b08fad`
+- Coletado em: 2026-12-19
+- SHA-256 da fonte: `3231d65e25816c6236a304acf3cd97c23c0d5a655166746e943f97179d9985ea`
 - **Aviso:** Não oficial. Cópia de leitura do texto publicado na fonte indicada; confira no Diário Oficial antes de usar. Não é parecer jurídico nem contábil.
 
 | Arquivo | Conteúdo | Artigos |

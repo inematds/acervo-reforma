@@ -5,7 +5,7 @@
 | Norma | O que é | Arquivos | Artigos | Coletado em | Fonte |
 |---|---|---|---|---|---|
 | [EC 132/2023](ec-132/INDICE.md) | Muda a Constituição e cria o IBS, a CBS e o Imposto Seletivo | 1 | 1 a 23 | 2026-12-17 | [original](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm) |
-| [LC 214/2025](lc-214/INDICE.md) | Institui o IBS, a CBS e o Imposto Seletivo | 43 | 1 a 544 | 2026-12-17 | [original](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) |
+| [LC 214/2025](lc-214/INDICE.md) | Institui o IBS, a CBS e o Imposto Seletivo | 43 | 1 a 544 | 2026-12-19 | [original](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm) |
 | [LC 227/2026](lc-227/INDICE.md) | Institui o Comitê Gestor do IBS, trata do processo administrativo e do ITCMD e altera a LC 214 | 9 | 1 a 182 | 2026-12-17 | [original](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm) |
 | [Decreto 12.955/2026 (regulamento da CBS)](decreto-12955/INDICE.md) | Regulamenta a CBS | 33 | 1 a 620 | 2026-12-17 | [original](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm) |
 | [Resolução CGIBS 6/2026 (regulamento do IBS)](res-cgibs-6/INDICE.md) | Regulamenta o IBS | 32 | 1 a 617 | 2026-12-17 | [original](https://www.cgibs.gov.br/upload/arquivos/202604/30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf) |
